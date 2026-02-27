@@ -1,0 +1,43 @@
+
+ERP HEALTH CHECK - TIER C SAMPLE PACK
+=====================================
+
+1. EXECUTIVE SUMMARY
+-------------------
+Sample Company Inc. - Cloud Readiness Report
+Overall Health Score: 68/100
+
+RAG Status by Pillar:
+• 3 Red Pillars (Critical)
+• 4 Amber Pillars (At Risk)
+• 3 Green Pillars (On Track)
+
+
+2. TOP 15 RISKS
+---------------
+1. No integration error handling documented - Critical
+2. BOM accuracy below 85% - Critical
+3. MRP exceptions not reviewed weekly - High
+4. Master data governance not defined - High
+5. Customization register not maintained - High
+
+
+3. QUICK WINS (0-30 Days)
+------------------------
+• Document integration points (5 days)
+• Schedule weekly BOM review (1 day)
+• Create data quality dashboard (10 days)
+• Build customization register (7 days)
+• Define backup procedures (3 days)
+
+
+4. 90-DAY ROADMAP
+-----------------
+Phase 1 (Week 1-3): Fix critical BPMs, document integrations
+Phase 2 (Week 4-6): Data cleanup sprint, master data fixes
+Phase 3 (Week 7-9): Integration refactor, upgrade prep
+Phase 4 (Week 10-12): Testing, UAT, go-live planning
+
+
+Sample assessment report. Full reports include detailed scoring.
+        

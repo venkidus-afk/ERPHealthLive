@@ -1,0 +1,97 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /Resources 4 0 R /MediaBox [0 0 612 792] /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> >> >>
+endobj
+5 0 obj
+<< /Length 1800 >>
+stream
+BT
+/F1 18 Tf
+150 700 Td
+(ERP HEALTH CHECK) Tj
+0 -30 Td
+(TIER C SAMPLE PACK) Tj
+0 -60 Td
+/F1 12 Tf
+(1. EXECUTIVE SUMMARY) Tj
+0 -20 Td
+/F1 10 Tf
+(Sample Company Inc. - Cloud Readiness Report) Tj
+0 -15 Td
+(Overall Health Score: 68/100) Tj
+0 -30 Td
+(RAG Status by Pillar:) Tj
+0 -15 Td
+(\267 3 Red Pillars \(Critical\)) Tj
+0 -15 Td
+(\267 4 Amber Pillars \(At Risk\)) Tj
+0 -15 Td
+(\267 3 Green Pillars \(On Track\)) Tj
+0 -40 Td
+/F1 12 Tf
+(2. TOP 15 RISKS) Tj
+0 -20 Td
+/F1 10 Tf
+(1. No integration error handling - Critical) Tj
+0 -15 Td
+(2. BOM accuracy below 85% - Critical) Tj
+0 -15 Td
+(3. MRP exceptions not reviewed - High) Tj
+0 -15 Td
+(4. Master data governance undefined - High) Tj
+0 -15 Td
+(5. Customization register missing - High) Tj
+0 -40 Td
+/F1 12 Tf
+(3. QUICK WINS \(0-30 Days\)) Tj
+0 -20 Td
+/F1 10 Tf
+(\267 Document integration points \(5 days\)) Tj
+0 -15 Td
+(\267 Schedule weekly BOM review \(1 day\)) Tj
+0 -15 Td
+(\267 Create data quality dashboard \(10 days\)) Tj
+0 -15 Td
+(\267 Build customization register \(7 days\)) Tj
+0 -15 Td
+(\267 Define backup procedures \(3 days\)) Tj
+0 -40 Td
+/F1 12 Tf
+(4. 90-DAY ROADMAP) Tj
+0 -20 Td
+/F1 10 Tf
+(Phase 1 \(Week 1-3\): Fix critical BPMs, document integrations) Tj
+0 -15 Td
+(Phase 2 \(Week 4-6\): Data cleanup sprint, master data fixes) Tj
+0 -15 Td
+(Phase 3 \(Week 7-9\): Integration refactor, upgrade prep) Tj
+0 -15 Td
+(Phase 4 \(Week 10-12\): Testing, UAT, go-live planning) Tj
+0 -40 Td
+/F1 8 Tf
+(Sample assessment report. Full reports include detailed scoring.) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000010 00000 n 
+0000000079 00000 n 
+0000000178 00000 n 
+0000000287 00000 n 
+0000000406 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2254
+%%EOF

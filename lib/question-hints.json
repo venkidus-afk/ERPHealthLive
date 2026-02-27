@@ -1,0 +1,1182 @@
+{
+  "questions": [
+    {
+      "qid": "Q1",
+      "pillar": "P1",
+      "questionText": "Do you have a documented end-to-end order-to-cash process with clear exceptions?",
+      "hintByScore": {
+        "score0_hint": "Start now: Map current O2C flow on whiteboard with process owners. Document top 5 exception scenarios. Assign ownership.",
+        "score1_hint": "Fix: Create formal O2C process document with swim lanes. Add exception decision tree. Train order entry team on rules.",
+        "score2_hint": "Improve: Review exception logs for patterns. Update documentation quarterly. Add approval workflow for high-value exceptions.",
+        "score3_hint": "Strengthen: Measure O2C cycle time and exception rate monthly. Conduct annual process audit. Maintain version control.",
+        "score4_hint": "Sustain: Benchmark O2C performance externally. Share best practices across sites. Automate exception alerts in ERP."
+      }
+    },
+    {
+      "qid": "Q2",
+      "pillar": "P1",
+      "questionText": "Are critical process steps actually followed (not bypassed in Excel/WhatsApp)?",
+      "hintByScore": {
+        "score0_hint": "Critical: Run shadow system audit. List all Excel/WhatsApp workarounds. Create project to eliminate top 3 bypasses within 60 days.",
+        "score1_hint": "Act: Interview users on why they bypass ERP. Fix usability gaps. Block direct access to Excel data extracts. Enforce system usage.",
+        "score2_hint": "Fix: Implement system usage monitoring. Train super-users to spot workarounds. Add mandatory fields to prevent shortcuts.",
+        "score3_hint": "Control: Run quarterly compliance checks. Measure system-to-Excel data sync gaps. Reward compliant teams publicly.",
+        "score4_hint": "Optimize: Use ERP analytics to detect anomalies. Share compliance KPIs on dashboards. Continuous training for new users."
+      }
+    },
+    {
+      "qid": "Q3",
+      "pillar": "P1",
+      "questionText": "Is there a standard procedure for rework/scrap and does everyone use it?",
+      "hintByScore": {
+        "score0_hint": "Start: Document rework/scrap procedure in 2 pages. Train shopfloor teams. Enforce recording in ERP for all scrap >$100.",
+        "score1_hint": "Improve: Assign scrap reason codes. Add supervisor approval for high-value scrap. Track monthly scrap by reason code.",
+        "score2_hint": "Standardize: Audit random scrap transactions for compliance. Update procedure based on feedback. Publish scrap rates by work center.",
+        "score3_hint": "Control: Measure scrap recording compliance rate. Review scrap trends with operations managers monthly. Refine reason codes.",
+        "score4_hint": "Optimize: Link scrap data to root cause analysis. Automate scrap alerts above threshold. Benchmark scrap rates industry-wide."
+      }
+    },
+    {
+      "qid": "Q4",
+      "pillar": "P1",
+      "questionText": "Is month-end close run using a checklist with owners and cut-off rules?",
+      "hintByScore": {
+        "score0_hint": "Urgent: Create month-end close checklist with 10-15 tasks. Assign owners. Define cut-off date and time clearly.",
+        "score1_hint": "Fix: Document cutoff rules for AP, AR, inventory. Share checklist with all stakeholders. Track task completion real-time.",
+        "score2_hint": "Improve: Add sign-off approvals to checklist. Measure days-to-close. Conduct post-close review each month.",
+        "score3_hint": "Control: Automate checklist reminders. Track close performance metrics. Conduct quarterly close process audit.",
+        "score4_hint": "Optimize: Benchmark close cycle time externally. Implement soft close. Automate reconciliations with RPA."
+      }
+    },
+    {
+      "qid": "Q5",
+      "pillar": "P1",
+      "gate": "G5",
+      "questionText": "Do you have super-users for each function and a training plan for upgrade changes?",
+      "hintByScore": {
+        "score0_hint": "Start: Nominate 1 super-user per function now. Create super-user role charter. Schedule kickoff meeting within 2 weeks.",
+        "score1_hint": "Build: Train super-users on train-the-trainer model. Create 90-day training calendar. Assign super-user time allocation (20%).",
+        "score2_hint": "Strengthen: Document training materials per module. Measure training completion rate. Hold monthly super-user sync meetings.",
+        "score3_hint": "Control: Track super-user effectiveness via user feedback. Update training plan for each release. Recognize top super-users.",
+        "score4_hint": "Optimize: Build super-user community of practice. Create video library of common tasks. Certify super-users annually."
+      }
+    },
+    {
+      "qid": "Q6",
+      "pillar": "P2",
+      "gate": "G1",
+      "questionText": "Are BOMs accurate and controlled with revision discipline?",
+      "hintByScore": {
+        "score0_hint": "Critical: Freeze all BOM changes for 2 weeks. Run full BOM audit for top 20 parts. Assign BOM data owner immediately.",
+        "score1_hint": "Fix: Create BOM change approval workflow. Implement revision control. Conduct BOM accuracy drive for A-class items.",
+        "score2_hint": "Improve: Add effective-date logic for BOM changes. Train engineers on revision discipline. Measure BOM accuracy quarterly.",
+        "score3_hint": "Control: Run monthly BOM accuracy checks. Track BOM change volume and error rate. Conduct engineering change board meetings.",
+        "score4_hint": "Optimize: Implement PLM integration. Automate BOM accuracy validation. Benchmark BOM quality with industry standards."
+      }
+    },
+    {
+      "qid": "Q7",
+      "pillar": "P2",
+      "gate": "G1",
+      "questionText": "Are routings accurate with realistic labor/machine times?",
+      "hintByScore": {
+        "score0_hint": "Urgent: Time-study top 10 routings this month. Update standard times in ERP. Assign routing data owner for each work center.",
+        "score1_hint": "Fix: Create routing update procedure. Validate times against actual performance. Train production planners on routing maintenance.",
+        "score2_hint": "Improve: Add setup time and queue time to routings. Review routing accuracy quarterly. Link time standards to incentive pay.",
+        "score3_hint": "Control: Measure routing accuracy via labor variance analysis. Update standards when process changes. Audit routing compliance.",
+        "score4_hint": "Optimize: Implement real-time data collection. Use ML to predict standard times. Benchmark efficiency across plants."
+      }
+    },
+    {
+      "qid": "Q8",
+      "pillar": "P2",
+      "gate": "G1",
+      "questionText": "Are lead times maintained and reviewed monthly for key items?",
+      "hintByScore": {
+        "score0_hint": "Start: Extract actual lead times for top 50 items from ERP. Compare to system lead times. Update immediately where off >20%.",
+        "score1_hint": "Fix: Assign planner to review lead times monthly. Create lead time update procedure. Flag items with high variance.",
+        "score2_hint": "Improve: Automate lead time variance reports. Review with suppliers quarterly. Adjust safety stock based on lead time variability.",
+        "score3_hint": "Control: Track lead time accuracy KPI. Review exceptions with supply chain team. Update lead times within 48hrs of change.",
+        "score4_hint": "Optimize: Use predictive analytics for lead time forecasting. Integrate supplier portal data. Benchmark lead time performance."
+      }
+    },
+    {
+      "qid": "Q9",
+      "pillar": "P2",
+      "gate": "G1",
+      "questionText": "Is MRP exception messaging reviewed daily/weekly by planners?",
+      "hintByScore": {
+        "score0_hint": "Urgent: Train planners on MRP exception messages today. Create daily exception review routine. Assign ownership by planner.",
+        "score1_hint": "Fix: Define response time for each exception type. Create exception action log. Track planner workload and response time.",
+        "score2_hint": "Improve: Automate exception alerts via email. Prioritize exceptions by dollar value. Review planner actions weekly with manager.",
+        "score3_hint": "Control: Measure exception closure rate. Track overdue exceptions. Conduct monthly MRP performance review.",
+        "score4_hint": "Optimize: Use AI to auto-resolve low-risk exceptions. Dashboard exception trends by category. Reduce exception volume by fixing root causes."
+      }
+    },
+    {
+      "qid": "Q10",
+      "pillar": "P2",
+      "gate": "G1",
+      "questionText": "Do you have clear planning policies (safety stock/min-max/forecast rules)?",
+      "hintByScore": {
+        "score0_hint": "Start: Document current planning method for each item class. Define policy for A/B/C items. Train planners this week.",
+        "score1_hint": "Fix: Formalize safety stock calculation method. Set min-max rules in ERP. Create policy manual with examples.",
+        "score2_hint": "Improve: Review policy effectiveness quarterly. Adjust parameters based on service level performance. Standardize across sites.",
+        "score3_hint": "Control: Measure policy adherence rate. Track stockout and excess inventory by policy. Update policy annually.",
+        "score4_hint": "Optimize: Use probabilistic safety stock models. Automate policy parameter tuning. Benchmark inventory turns by policy class."
+      }
+    },
+    {
+      "qid": "Q11",
+      "pillar": "P3",
+      "gate": "G1",
+      "questionText": "Is cycle counting active with measured accuracy % and follow-up actions?",
+      "hintByScore": {
+        "score0_hint": "Critical: Start cycle counting next week for A-class items. Set target 95% accuracy. Assign counter and auditor roles.",
+        "score1_hint": "Fix: Define cycle count frequency by ABC class. Measure accuracy rate weekly. Investigate variances >$500 same day.",
+        "score2_hint": "Improve: Implement root cause analysis for variances. Track accuracy trends by location. Retrain warehouse staff quarterly.",
+        "score3_hint": "Control: Measure cycle count performance monthly. Review top variance items with warehouse manager. Maintain accuracy >98%.",
+        "score4_hint": "Optimize: Use blind counts. Automate count scheduling. Conduct variance analysis with statistical process control."
+      }
+    },
+    {
+      "qid": "Q12",
+      "pillar": "P3",
+      "gate": "G1",
+      "questionText": "Are bins/locations mandatory and followed for every movement?",
+      "hintByScore": {
+        "score0_hint": "Start: Make location field mandatory in ERP today. Audit current bin discipline. Assign warehouse team to fix location data this month.",
+        "score1_hint": "Fix: Block transactions without valid bin. Train warehouse staff on location discipline. Clean up location master data.",
+        "score2_hint": "Improve: Implement barcode scanning for all movements. Audit location compliance weekly. Update bin layout maps.",
+        "score3_hint": "Control: Measure location accuracy rate. Track movements without location. Review compliance monthly with warehouse supervisor.",
+        "score4_hint": "Optimize: Use RFID for high-value items. Implement directed putaway. Optimize bin locations using ABC analysis."
+      }
+    },
+    {
+      "qid": "Q13",
+      "pillar": "P3",
+      "gate": "G1",
+      "questionText": "Do you prevent negative inventory (system + process)?",
+      "hintByScore": {
+        "score0_hint": "Urgent: Turn on negative inventory prevention in ERP now. Run report of current negative balances. Fix all within 48 hours.",
+        "score1_hint": "Fix: Investigate root cause of negative transactions. Block negative postings at source. Train users on proper issue sequence.",
+        "score2_hint": "Improve: Set up daily negative inventory alert. Assign owner to resolve within 24hrs. Track frequency of negative attempts.",
+        "score3_hint": "Control: Monitor negative inventory exceptions weekly. Measure prevention effectiveness. Review with warehouse team monthly.",
+        "score4_hint": "Optimize: Use real-time inventory validation. Implement pre-issue allocation. Audit prevention controls quarterly."
+      }
+    },
+    {
+      "qid": "Q14",
+      "pillar": "P3",
+      "gate": "G1",
+      "questionText": "Is traceability working for receipt → issue → WIP → shipment (lot/serial where needed)?",
+      "hintByScore": {
+        "score0_hint": "Critical: Define lot/serial tracking requirements now. Enable lot control in ERP for regulated items. Train receiving team this week.",
+        "score1_hint": "Fix: Implement lot/serial at receiving. Enforce issue with lot tracking. Run backward/forward traceability test.",
+        "score2_hint": "Improve: Automate lot assignment rules. Audit traceability compliance monthly. Train on FEFO picking rules.",
+        "score3_hint": "Control: Measure traceability accuracy rate. Conduct mock recall test quarterly. Review lot/serial compliance with QA.",
+        "score4_hint": "Optimize: Implement end-to-end traceability dashboard. Use blockchain for supply chain visibility. Automate traceability reports."
+      }
+    },
+    {
+      "qid": "Q15",
+      "pillar": "P3",
+      "gate": "G1",
+      "questionText": "Are inventory adjustments controlled with approval and audit trail?",
+      "hintByScore": {
+        "score0_hint": "Urgent: Require supervisor approval for all adjustments >$100 today. Add reason code field. Lock adjustment access to 3 users max.",
+        "score1_hint": "Fix: Create adjustment approval workflow in ERP. Define approval limits by role. Audit all adjustments weekly.",
+        "score2_hint": "Improve: Implement adjustment reason code discipline. Track adjustment frequency by user. Investigate high adjusters monthly.",
+        "score3_hint": "Control: Measure adjustment rate as % of inventory value. Review high-value adjustments with finance. Maintain audit log.",
+        "score4_hint": "Optimize: Automate adjustment variance analysis. Set statistical thresholds for alerts. Conduct annual adjustment control audit."
+      }
+    },
+    {
+      "qid": "Q16",
+      "pillar": "P4",
+      "gate": "G2",
+      "questionText": "Does GL reconcile cleanly with inventory/WIP/AP/AR at month-end?",
+      "hintByScore": {
+        "score0_hint": "Critical: Start sub-ledger reconciliation this month-end. Document differences. Assign controller to own GL-to-sub-ledger reconciliation.",
+        "score1_hint": "Fix: Create reconciliation templates for each sub-ledger. Investigate top 5 variances. Correct journal entries same month.",
+        "score2_hint": "Improve: Automate reconciliation reports. Set variance tolerance limits. Conduct monthly reconciliation review meeting.",
+        "score3_hint": "Control: Measure reconciliation accuracy and timeliness. Track unreconciled items aging. Review with CFO quarterly.",
+        "score4_hint": "Optimize: Implement continuous reconciliation. Use RPA for journal entries. Benchmark close process maturity."
+      }
+    },
+    {
+      "qid": "Q17",
+      "pillar": "P4",
+      "gate": "G2",
+      "questionText": "Is costing method correct and consistently applied (Std/Avg/FIFO)?",
+      "hintByScore": {
+        "score0_hint": "Urgent: Validate current costing method with external auditor. Document as-is. Fix any method inconsistencies within 30 days.",
+        "score1_hint": "Fix: Standardize costing method across sites. Train finance team on method implications. Document cost flow assumptions.",
+        "score2_hint": "Improve: Audit cost method consistency quarterly. Review with external auditors. Document exceptions and approvals.",
+        "score3_hint": "Control: Measure costing accuracy vs actuals. Track margin impact of method. Review method annually with CFO.",
+        "score4_hint": "Optimize: Benchmark costing practices industry-wide. Use activity-based costing where applicable. Automate cost validation."
+      }
+    },
+    {
+      "qid": "Q18",
+      "pillar": "P4",
+      "gate": "G2",
+      "questionText": "Are cost rollups and rates (labor/burden) updated on a defined cadence?",
+      "hintByScore": {
+        "score0_hint": "Start: Schedule cost rollup review for next month. Update labor and burden rates. Document rollup procedure.",
+        "score1_hint": "Fix: Define rollup frequency (quarterly minimum). Assign cost accountant ownership. Create rollup checklist.",
+        "score2_hint": "Improve: Automate cost rollup process. Track rate changes impact on margins. Review rollup with operations.",
+        "score3_hint": "Control: Measure rollup cycle time. Track cost variance pre/post rollup. Conduct annual cost structure review.",
+        "score4_hint": "Optimize: Use predictive costing models. Benchmark cost structure. Automate rate updates from actuals."
+      }
+    },
+    {
+      "qid": "Q19",
+      "pillar": "P4",
+      "gate": "G2",
+      "questionText": "Do you review variances (material/labor/burden) with owners monthly?",
+      "hintByScore": {
+        "score0_hint": "Start: Run variance report for last month. Schedule variance review meeting with ops managers. Document top 3 variances.",
+        "score1_hint": "Fix: Create monthly variance review calendar. Assign action owners for significant variances. Track corrective actions.",
+        "score2_hint": "Improve: Automate variance alerts for items >$10K. Analyze variance root causes. Adjust standards when needed.",
+        "score3_hint": "Control: Measure variance closure rate. Track recurring variances. Review trends with leadership quarterly.",
+        "score4_hint": "Optimize: Use predictive variance modeling. Benchmark variance performance. Implement real-time variance tracking."
+      }
+    },
+    {
+      "qid": "Q20",
+      "pillar": "P4",
+      "gate": "G4",
+      "questionText": "Are posting controls and period close controls enforced (who can post/when)?",
+      "hintByScore": {
+        "score0_hint": "Urgent: Review GL posting access today. Remove unnecessary posting rights. Lock prior periods immediately.",
+        "score1_hint": "Fix: Implement period close workflow. Restrict posting during close. Define posting approval hierarchy.",
+        "score2_hint": "Improve: Automate period lock. Set up posting violation alerts. Audit posting access quarterly.",
+        "score3_hint": "Control: Monitor unauthorized posting attempts. Track period close compliance. Review controls with internal audit.",
+        "score4_hint": "Optimize: Implement role-based posting automation. Use AI for anomaly detection. Conduct annual controls audit."
+      }
+    },
+    {
+      "qid": "Q21",
+      "pillar": "P5",
+      "gate": "G1",
+      "questionText": "Do you have a master data owner and standards for parts/UOM/naming?",
+      "hintByScore": {
+        "score0_hint": "Start: Appoint master data owner this week. Document current naming conventions. Create 1-page naming standards guide.",
+        "score1_hint": "Fix: Formalize data governance charter. Train data stewards. Implement naming standard validation rules.",
+        "score2_hint": "Improve: Audit data quality quarterly. Create data entry templates. Measure naming standard compliance rate.",
+        "score3_hint": "Control: Track master data quality KPIs. Review data owner performance. Update standards annually.",
+        "score4_hint": "Optimize: Implement MDM platform. Use AI for data quality monitoring. Benchmark data maturity."
+      }
+    },
+    {
+      "qid": "Q22",
+      "pillar": "P5",
+      "gate": "G1",
+      "questionText": "Do you actively prevent duplicates (parts/suppliers/customers)?",
+      "hintByScore": {
+        "score0_hint": "Urgent: Run duplicate detection report now. Merge top 10 duplicate items. Block new item creation without approval.",
+        "score1_hint": "Fix: Implement fuzzy match duplicate checking. Create item approval workflow. Train buyers on duplicate prevention.",
+        "score2_hint": "Improve: Automate duplicate alerts at creation. Measure duplicate creation rate. Audit duplicates quarterly.",
+        "score3_hint": "Control: Track duplicate prevention effectiveness. Review with data owner monthly. Maintain duplicate merge log.",
+        "score4_hint": "Optimize: Use ML for intelligent duplicate detection. Implement item enrichment. Benchmark data quality."
+      }
+    },
+    {
+      "qid": "Q23",
+      "pillar": "P5",
+      "gate": "G1",
+      "questionText": "Are critical fields complete for items (UOM, product group, lead time, cost fields)?",
+      "hintByScore": {
+        "score0_hint": "Start: Run data completeness report today. Fill missing fields for A-class items this week. Make UOM and lead time mandatory.",
+        "score1_hint": "Fix: Define critical field list by item type. Validate completeness at creation. Block transactions for incomplete items.",
+        "score2_hint": "Improve: Automate completeness validation. Track data quality score. Conduct data cleanup sprints monthly.",
+        "score3_hint": "Control: Measure data completeness rate. Review incomplete items with data stewards. Maintain >95% completeness.",
+        "score4_hint": "Optimize: Implement data quality dashboard. Use AI for data enrichment. Benchmark data maturity externally."
+      }
+    },
+    {
+      "qid": "Q24",
+      "pillar": "P5",
+      "gate": "G1",
+      "questionText": "Is there a controlled change process for BOM/routing/master changes?",
+      "hintByScore": {
+        "score0_hint": "Critical: Stop all uncontrolled changes now. Create emergency change board. Document change approval process immediately.",
+        "score1_hint": "Fix: Implement engineering change request form. Define approval workflow. Track change history in system.",
+        "score2_hint": "Improve: Add impact analysis to change process. Use effective dating. Measure change cycle time.",
+        "score3_hint": "Control: Track change volume and error rate. Review change effectiveness. Conduct monthly ECN review.",
+        "score4_hint": "Optimize: Integrate PLM with ERP. Automate change notifications. Use change analytics for continuous improvement."
+      }
+    },
+    {
+      "qid": "Q25",
+      "pillar": "P6",
+      "gate": "G2",
+      "questionText": "Is shopfloor reporting reliable (labor, quantity complete, scrap captured)?",
+      "hintByScore": {
+        "score0_hint": "Critical: Audit shopfloor data accuracy this week. Fix top 3 reporting gaps. Assign supervisor to verify data daily.",
+        "score1_hint": "Fix: Implement real-time shopfloor data collection. Train operators on reporting discipline. Validate data quality daily.",
+        "score2_hint": "Improve: Automate data capture with barcode/RFID. Measure reporting compliance rate. Review data quality weekly.",
+        "score3_hint": "Control: Track labor reporting accuracy vs payroll. Monitor scrap capture completeness. Review metrics with production manager.",
+        "score4_hint": "Optimize: Implement IIoT sensors. Use AI for anomaly detection. Benchmark OEE data quality."
+      }
+    },
+    {
+      "qid": "Q26",
+      "pillar": "P6",
+      "gate": "G1",
+      "questionText": "Do you have a defined quality hold/inspection process that doesn't block dispatch randomly?",
+      "hintByScore": {
+        "score0_hint": "Urgent: Document current QC hold process. Define hold release criteria. Train QA and shipping teams this week.",
+        "score1_hint": "Fix: Create inspection checklist by product. Implement hold/release workflow in ERP. Set inspection SLA.",
+        "score2_hint": "Improve: Automate inspection scheduling. Track inspection cycle time. Reduce random holds with risk-based sampling.",
+        "score3_hint": "Control: Measure QC hold time and release accuracy. Review with QA manager monthly. Track customer escapes.",
+        "score4_hint": "Optimize: Implement statistical process control. Use predictive quality. Benchmark inspection efficiency."
+      }
+    },
+    {
+      "qid": "Q27",
+      "pillar": "P6",
+      "gate": "G2",
+      "questionText": "Are downtime and reasons captured consistently for key machines?",
+      "hintByScore": {
+        "score0_hint": "Start: Define downtime capture process for top 5 machines. Create reason code list. Train operators next week.",
+        "score1_hint": "Fix: Implement downtime logging at each machine. Standardize reason codes. Track downtime daily.",
+        "score2_hint": "Improve: Automate downtime capture with sensors. Analyze downtime patterns. Conduct monthly downtime review.",
+        "score3_hint": "Control: Measure downtime capture compliance. Track MTTR and MTBF. Review with maintenance manager weekly.",
+        "score4_hint": "Optimize: Use predictive maintenance. Implement OEE dashboards. Benchmark equipment reliability."
+      }
+    },
+    {
+      "qid": "Q28",
+      "pillar": "P6",
+      "gate": "G5",
+      "questionText": "Are work instructions and training materials available at the point of work?",
+      "hintByScore": {
+        "score0_hint": "Start: Collect existing work instructions. Post at each workstation this week. Assign owner to maintain documents.",
+        "score1_hint": "Fix: Standardize work instruction format. Create instruction library. Train operators on where to find instructions.",
+        "score2_hint": "Improve: Digitize work instructions. Make accessible via tablets/kiosks. Update instructions when process changes.",
+        "score3_hint": "Control: Audit work instruction availability monthly. Track revision history. Measure training completion rate.",
+        "score4_hint": "Optimize: Implement digital work instruction platform. Use video/AR training. Track instruction usage analytics."
+      }
+    },
+    {
+      "qid": "Q29",
+      "pillar": "P7",
+      "gate": "G3",
+      "questionText": "Do you have a customization register (BPM/UI/UD/Reports) with owners and purpose?",
+      "hintByScore": {
+        "score0_hint": "Urgent: Inventory all customizations this month. Create register in Excel. Document owner and business purpose for each.",
+        "score1_hint": "Fix: Formalize customization register template. Assign IT owner. Review with business monthly.",
+        "score2_hint": "Improve: Categorize customizations by complexity. Track version history. Assess upgrade impact for each.",
+        "score3_hint": "Control: Measure customization count and health. Review register quarterly. Retire unused customizations.",
+        "score4_hint": "Optimize: Implement customization lifecycle management. Use standard features where possible. Benchmark customization ratio."
+      }
+    },
+    {
+      "qid": "Q30",
+      "pillar": "P7",
+      "gate": "G3",
+      "questionText": "Are BPMs and custom code reviewed and version-controlled (not random changes)?",
+      "hintByScore": {
+        "score0_hint": "Critical: Stop random code changes immediately. Implement version control (Git) this week. Define code review process.",
+        "score1_hint": "Fix: Require peer review for all code changes. Use branching strategy. Document change approval workflow.",
+        "score2_hint": "Improve: Automate code deployment. Track code quality metrics. Conduct monthly code review sessions.",
+        "score3_hint": "Control: Measure code review coverage. Track defect injection rate. Review code standards quarterly.",
+        "score4_hint": "Optimize: Implement CI/CD pipeline. Use automated testing. Benchmark code quality maturity."
+      }
+    },
+    {
+      "qid": "Q31",
+      "pillar": "P7",
+      "gate": "G5",
+      "questionText": "Do you maintain DEV/UAT/PROD separation with disciplined deployments?",
+      "hintByScore": {
+        "score0_hint": "Critical: Separate environments immediately. Stop direct PROD changes. Create environment promotion procedure this week.",
+        "score1_hint": "Fix: Document environment strategy. Define deployment approval gates. Train IT team on change control.",
+        "score2_hint": "Improve: Automate environment refresh. Implement deployment checklist. Track deployment success rate.",
+        "score3_hint": "Control: Measure deployment cycle time and defects. Review with IT manager monthly. Conduct annual architecture review.",
+        "score4_hint": "Optimize: Implement infrastructure as code. Use blue-green deployments. Automate rollback procedures."
+      }
+    },
+    {
+      "qid": "Q32",
+      "pillar": "P7",
+      "gate": "G5",
+      "questionText": "Do you have a regression test checklist for critical processes?",
+      "hintByScore": {
+        "score0_hint": "Urgent: List 10 critical business processes. Create basic test checklist. Execute before next deployment.",
+        "score1_hint": "Fix: Expand test coverage to 20 scenarios. Assign testers by function. Document test results.",
+        "score2_hint": "Improve: Automate repetitive tests. Track test coverage. Update checklist after each release.",
+        "score3_hint": "Control: Measure test execution rate and defect detection. Review test effectiveness quarterly. Maintain test library.",
+        "score4_hint": "Optimize: Implement end-to-end automated testing. Use continuous testing. Benchmark test automation coverage."
+      }
+    },
+    {
+      "qid": "Q33",
+      "pillar": "P8",
+      "gate": "G2",
+      "questionText": "Are operational KPIs agreed and consistent (OTIF, OEE, WIP, scrap)?",
+      "hintByScore": {
+        "score0_hint": "Start: Define 5 core KPIs with operations team. Document calculation method. Publish KPI definitions this week.",
+        "score1_hint": "Fix: Standardize KPI formulas across sites. Create KPI dictionary. Train managers on KPI interpretation.",
+        "score2_hint": "Improve: Automate KPI calculation. Track KPI trends. Review with leadership monthly.",
+        "score3_hint": "Control: Measure KPI data quality. Audit calculation accuracy. Update definitions annually.",
+        "score4_hint": "Optimize: Implement real-time KPI dashboards. Use predictive analytics. Benchmark KPIs externally."
+      }
+    },
+    {
+      "qid": "Q34",
+      "pillar": "P8",
+      "gate": "G2",
+      "questionText": "Are reports fast and trusted (no manual 'fixing' in Excel)?",
+      "hintByScore": {
+        "score0_hint": "Critical: Audit report usage vs Excel exports. Identify top 5 untrusted reports. Fix data quality issues this month.",
+        "score1_hint": "Fix: Optimize slow reports. Validate report accuracy. Train users on correct report usage.",
+        "score2_hint": "Improve: Implement report performance monitoring. Create self-service reporting. Reduce Excel dependency.",
+        "score3_hint": "Control: Measure report usage and performance. Track user satisfaction. Review report library quarterly.",
+        "score4_hint": "Optimize: Implement modern BI platform. Use in-memory analytics. Automate report distribution."
+      }
+    },
+    {
+      "qid": "Q35",
+      "pillar": "P8",
+      "gate": "G2",
+      "questionText": "Do you have exception reports used daily (MRP exceptions, shortages, late ops)?",
+      "hintByScore": {
+        "score0_hint": "Start: Create 3 daily exception reports. Define action owners. Schedule daily review meeting starting tomorrow.",
+        "score1_hint": "Fix: Automate exception report generation. Define response SLAs. Track exception closure rate.",
+        "score2_hint": "Improve: Prioritize exceptions by impact. Create exception dashboard. Review effectiveness weekly.",
+        "score3_hint": "Control: Measure exception volume trends. Track resolution time. Reduce exceptions by fixing root causes.",
+        "score4_hint": "Optimize: Use AI for exception prediction. Implement smart alerts. Benchmark exception management maturity."
+      }
+    },
+    {
+      "qid": "Q36",
+      "pillar": "P9",
+      "gate": "G4",
+      "questionText": "Do you have an integration inventory (what, owner, frequency, failure handling)?",
+      "hintByScore": {
+        "score0_hint": "Urgent: List all current integrations. Document owner and frequency. Create integration register in Excel this week.",
+        "score1_hint": "Fix: Formalize integration documentation. Define SLAs per integration. Assign integration owners.",
+        "score2_hint": "Improve: Categorize integrations by criticality. Track integration health. Review register quarterly.",
+        "score3_hint": "Control: Measure integration uptime and error rate. Review with IT monthly. Maintain runbook for each.",
+        "score4_hint": "Optimize: Implement integration monitoring platform. Use API management. Benchmark integration maturity."
+      }
+    },
+    {
+      "qid": "Q37",
+      "pillar": "P9",
+      "gate": "G4",
+      "questionText": "Are integrations monitored with alerts and retries (not manual firefighting)?",
+      "hintByScore": {
+        "score0_hint": "Critical: Set up basic integration alerts today. Define escalation path. Document integration failure procedure.",
+        "score1_hint": "Fix: Implement retry logic for failed transactions. Create integration dashboard. Train support team on troubleshooting.",
+        "score2_hint": "Improve: Automate integration monitoring. Set up proactive alerts. Track MTTR for integration issues.",
+        "score3_hint": "Control: Measure integration reliability metrics. Review incidents monthly. Conduct root cause analysis.",
+        "score4_hint": "Optimize: Implement self-healing integrations. Use AI for anomaly detection. Benchmark integration reliability."
+      }
+    },
+    {
+      "qid": "Q38",
+      "pillar": "P9",
+      "gate": "G4",
+      "questionText": "Do interfaces avoid direct DB writes and use supported APIs/services?",
+      "hintByScore": {
+        "score0_hint": "Critical: Audit all interfaces this month. Identify direct DB writes. Plan refactoring project for risky integrations.",
+        "score1_hint": "Fix: Prioritize unsafe integrations by risk. Create refactoring roadmap. Use vendor-supported APIs for new integrations.",
+        "score2_hint": "Improve: Implement API-first integration strategy. Document integration architecture. Phase out custom DB integrations.",
+        "score3_hint": "Control: Measure API adoption rate. Review integration architecture annually. Maintain integration standards.",
+        "score4_hint": "Optimize: Implement microservices architecture. Use enterprise service bus. Benchmark integration modernization."
+      }
+    },
+    {
+      "qid": "Q39",
+      "pillar": "P10",
+      "gate": "G4",
+      "questionText": "Are roles clean with least-privilege access and no 'everyone admin' shortcuts?",
+      "hintByScore": {
+        "score0_hint": "Urgent: Audit user access immediately. Remove admin rights from non-admin users. Define role-based access matrix this week.",
+        "score1_hint": "Fix: Create role templates. Implement approval workflow for access requests. Clean up orphaned accounts.",
+        "score2_hint": "Improve: Automate access reviews quarterly. Track privileged access usage. Implement just-in-time access.",
+        "score3_hint": "Control: Measure access compliance rate. Review high-risk access monthly. Conduct annual access audit.",
+        "score4_hint": "Optimize: Implement identity governance platform. Use AI for anomaly detection. Benchmark access management maturity."
+      }
+    },
+    {
+      "qid": "Q40",
+      "pillar": "P10",
+      "gate": "G4",
+      "questionText": "Is segregation of duties reviewed for PO/AP/Payments/GL posting?",
+      "hintByScore": {
+        "score0_hint": "Critical: Run SoD conflict report now. Identify high-risk conflicts. Remediate critical issues within 2 weeks.",
+        "score1_hint": "Fix: Define SoD matrix for key processes. Implement compensating controls. Review conflicts with internal audit.",
+        "score2_hint": "Improve: Automate SoD monitoring. Track remediation progress. Conduct quarterly SoD reviews.",
+        "score3_hint": "Control: Measure SoD compliance rate. Review new conflicts monthly. Update SoD policy annually.",
+        "score4_hint": "Optimize: Implement continuous SoD monitoring. Use risk-based approach. Benchmark controls maturity."
+      }
+    }
+  ],
+  "pillars": [
+    {
+      "pillar": "P1",
+      "pillarName": "Process Discipline",
+      "bands": {
+        "band_red": {
+          "where_you_stand_text": "Critical gaps in process documentation and adherence. Most critical processes are ad-hoc or bypassed with workarounds. High risk of errors, delays, and rework. Users rely on tribal knowledge rather than documented procedures.",
+          "focus_next_steps": [
+            "Document top 5 critical end-to-end processes (O2C, P2P, production flow) immediately",
+            "Eliminate Excel/WhatsApp workarounds - identify why users bypass ERP and fix usability gaps",
+            "Assign process owners with clear accountability and measurement",
+            "Create standard work procedures for rework/scrap recording and month-end close",
+            "Launch 30-day process compliance campaign with management oversight"
+          ],
+          "verify_evidence": [
+            "Check for documented O2C, P2P, and production processes with exception handling rules",
+            "Audit system usage vs Excel exports - measure bypass rate by function",
+            "Review month-end close logs for checklist adherence and cut-off discipline"
+          ]
+        },
+        "band_amber_low": {
+          "where_you_stand_text": "Basic processes exist but inconsistently followed. Some documentation available but not up-to-date. Users sometimes bypass ERP when convenient. Process ownership unclear. Risk of quality issues and delays during peak periods.",
+          "focus_next_steps": [
+            "Update all process documentation and make accessible to users (intranet, SharePoint)",
+            "Strengthen process ownership with monthly compliance checks",
+            "Implement system usage monitoring to detect and reduce workarounds",
+            "Standardize exception handling rules and train teams on proper escalation",
+            "Create process audit schedule and track compliance metrics"
+          ],
+          "verify_evidence": [
+            "Review process documentation version control and last update dates",
+            "Sample transactions to verify process adherence (e.g., PO approval, scrap recording)",
+            "Interview users about process clarity and pain points driving workarounds"
+          ]
+        },
+        "band_amber_high": {
+          "where_you_stand_text": "Processes are documented and mostly followed. Some gaps remain in consistency across shifts or sites. Process owners identified but monitoring could be stronger. Occasional workarounds still exist but decreasing. Ready for improvement focus.",
+          "focus_next_steps": [
+            "Standardize processes across all shifts and sites - eliminate local variations",
+            "Implement process performance metrics (cycle time, error rate, compliance %)",
+            "Strengthen change management for process updates",
+            "Review process effectiveness quarterly with stakeholders",
+            "Document lessons learned and update SOPs accordingly"
+          ],
+          "verify_evidence": [
+            "Compare process adherence rates across shifts, sites, or functions",
+            "Review process KPIs and trends (e.g., O2C cycle time, close days, rework rate)",
+            "Check super-user effectiveness and training completion rates"
+          ]
+        },
+        "band_green": {
+          "where_you_stand_text": "Strong process discipline with consistent adherence. Processes well-documented, regularly updated, and measured. Users trained and follow standard procedures. Process owners actively monitor and improve. Minimal workarounds. Ready for optimization.",
+          "focus_next_steps": [
+            "Benchmark process performance externally and target top quartile",
+            "Implement continuous improvement culture with Kaizen events",
+            "Automate process monitoring and exception alerting",
+            "Share best practices across organization and train new hires systematically",
+            "Prepare for digital transformation with process excellence foundation"
+          ],
+          "verify_evidence": [
+            "Review process audit results and compliance trends over 6+ months",
+            "Check process improvement project outcomes and ROI",
+            "Validate that process metrics are reviewed regularly by leadership"
+          ]
+        }
+      }
+    },
+    {
+      "pillar": "P2",
+      "pillarName": "Planning Excellence",
+      "bands": {
+        "band_red": {
+          "where_you_stand_text": "Planning data unreliable. BOMs and routings inaccurate or outdated. Lead times not maintained. MRP exceptions ignored. No clear planning policies. High expedite costs and frequent shortages. Schedule adherence poor.",
+          "focus_next_steps": [
+            "Launch BOM/routing accuracy project for top 100 items (target 95% accuracy)",
+            "Update lead times for all purchased and manufactured items immediately",
+            "Train planners on MRP exception messaging and establish daily review routine",
+            "Define planning policies (safety stock, min-max, reorder points) by item class",
+            "Assign data ownership for BOM, routing, and lead time maintenance"
+          ],
+          "verify_evidence": [
+            "Run BOM accuracy audit report - compare as-built vs system BOM for sample parts",
+            "Validate routing standard times against actual shopfloor performance",
+            "Check MRP exception log review frequency and planner action tracking"
+          ]
+        },
+        "band_amber_low": {
+          "where_you_stand_text": "Planning data partially accurate but not consistently maintained. Planners review some MRP exceptions. Planning policies exist but not formalized. Schedule reliability improving but still variable. Some expediting still required.",
+          "focus_next_steps": [
+            "Implement quarterly BOM/routing accuracy reviews with engineering sign-off",
+            "Establish lead time review cadence with procurement and production",
+            "Formalize planning policies and document in planning manual",
+            "Measure and publish planning KPIs (MRP exception closure, schedule adherence)",
+            "Train all planners on planning policy application and MRP parameters"
+          ],
+          "verify_evidence": [
+            "Review planning policy documentation and planner training records",
+            "Sample MRP exception actions and verify closure timeliness",
+            "Check lead time accuracy vs actual procurement and manufacturing times"
+          ]
+        },
+        "band_amber_high": {
+          "where_you_stand_text": "Good planning data quality with regular maintenance. MRP exceptions reviewed systematically. Clear planning policies in place. Schedule reliability strong in normal conditions. Continuous improvement mindset emerging.",
+          "focus_next_steps": [
+            "Automate planning data quality monitoring with alerts for outliers",
+            "Implement advanced planning techniques (safety stock optimization, demand planning)",
+            "Benchmark planning performance and target best-in-class metrics",
+            "Reduce expediting through better supplier collaboration and internal alignment",
+            "Expand planning excellence to new products and sites"
+          ],
+          "verify_evidence": [
+            "Review planning KPI trends (forecast accuracy, schedule attainment, inventory turns)",
+            "Validate that data quality metrics are monitored and acted upon",
+            "Check for evidence of continuous improvement projects in planning"
+          ]
+        },
+        "band_green": {
+          "where_you_stand_text": "Excellent planning foundation. High BOM/routing accuracy maintained consistently. Lead times current and reviewed proactively. MRP exceptions minimized through root cause elimination. Advanced planning methods in use. High schedule reliability.",
+          "focus_next_steps": [
+            "Implement predictive planning with machine learning for demand forecasting",
+            "Optimize inventory levels using statistical methods and simulation",
+            "Collaborate with suppliers on VMI and consignment programs",
+            "Share planning best practices across enterprise",
+            "Benchmark externally and maintain top-quartile planning performance"
+          ],
+          "verify_evidence": [
+            "Review planning accuracy metrics (>95% BOM accuracy, >90% schedule attainment)",
+            "Validate advanced planning techniques are deployed and delivering value",
+            "Check external benchmark participation and performance ranking"
+          ]
+        }
+      }
+    },
+    {
+      "pillar": "P3",
+      "pillarName": "Inventory Control",
+      "bands": {
+        "band_red": {
+          "where_you_stand_text": "Poor inventory accuracy. No active cycle counting. Location discipline weak or absent. Negative inventory allowed. Traceability gaps. High adjustments without controls. Risk of stockouts, excess, and compliance failures.",
+          "focus_next_steps": [
+            "Launch cycle counting program immediately - start with A-class items",
+            "Make location fields mandatory and clean up bin master data",
+            "Prevent negative inventory postings in ERP system settings",
+            "Implement lot/serial tracking for regulated items and critical assemblies",
+            "Add approval workflow for inventory adjustments above threshold"
+          ],
+          "verify_evidence": [
+            "Run inventory accuracy report - check cycle count results vs system",
+            "Audit bin location discipline - verify transactions have valid locations",
+            "Check for negative inventory balances and frequency of occurrence"
+          ]
+        },
+        "band_amber_low": {
+          "where_you_stand_text": "Cycle counting active but accuracy inconsistent. Some location discipline but not enforced universally. Negative inventory mostly prevented. Basic traceability in place. Adjustments tracked but root causes not always investigated.",
+          "focus_next_steps": [
+            "Expand cycle count coverage and improve count accuracy (target 98%)",
+            "Enforce location discipline with barcode scanning for all movements",
+            "Implement root cause analysis for inventory variances above threshold",
+            "Strengthen lot/serial tracking compliance - audit regularly",
+            "Reduce adjustment frequency by fixing underlying data issues"
+          ],
+          "verify_evidence": [
+            "Review cycle count accuracy trends and variance analysis reports",
+            "Sample transactions to verify location capture and lot/serial compliance",
+            "Audit adjustment frequency and review root cause documentation"
+          ]
+        },
+        "band_amber_high": {
+          "where_you_stand_text": "Good inventory accuracy maintained. Cycle counting effective. Strong location discipline. Traceability working well. Adjustments controlled and investigated. Ready to optimize inventory management practices.",
+          "focus_next_steps": [
+            "Implement statistical process control for inventory accuracy",
+            "Optimize cycle count frequency based on ABC classification and accuracy",
+            "Use RFID or advanced tracking for high-value or critical items",
+            "Conduct mock recall tests to validate end-to-end traceability",
+            "Benchmark inventory management maturity and target improvements"
+          ],
+          "verify_evidence": [
+            "Review inventory accuracy KPIs and sustain >98% accuracy",
+            "Validate traceability with backward/forward trace test results",
+            "Check adjustment rates as % of inventory value (should be declining)"
+          ]
+        },
+        "band_green": {
+          "where_you_stand_text": "Excellent inventory control. High accuracy sustained. Advanced tracking technologies in use. Full traceability compliance. Minimal adjustments. Continuous monitoring and improvement. Ready for supply chain optimization.",
+          "focus_next_steps": [
+            "Implement perpetual inventory with minimal physical counts",
+            "Use IoT sensors and real-time tracking for automated inventory updates",
+            "Optimize inventory levels through advanced analytics",
+            "Share inventory best practices across sites and partners",
+            "Maintain top-quartile inventory performance through continuous improvement"
+          ],
+          "verify_evidence": [
+            "Review inventory KPIs - accuracy >99%, turns optimized, write-offs minimal",
+            "Validate advanced tracking deployment (RFID, IoT) and effectiveness",
+            "Check for continuous improvement culture with regular Kaizen events"
+          ]
+        }
+      }
+    },
+    {
+      "pillar": "P4",
+      "pillarName": "Finance & Costing",
+      "bands": {
+        "band_red": {
+          "where_you_stand_text": "GL sub-ledger reconciliation issues. Costing method inconsistent. Cost rollups infrequent or missing. Variances not reviewed. Weak posting controls. High risk of financial misstatement and audit findings.",
+          "focus_next_steps": [
+            "Establish monthly GL-to-sub-ledger reconciliation process with documented variances",
+            "Validate and standardize costing method across all sites and products",
+            "Schedule cost rollup review - update rates and standards immediately",
+            "Implement monthly variance review meetings with operations owners",
+            "Strengthen posting controls and period close discipline"
+          ],
+          "verify_evidence": [
+            "Review reconciliation work papers - check for unresolved variances",
+            "Audit costing method consistency across sites and product lines",
+            "Check variance analysis reports and management review evidence"
+          ]
+        },
+        "band_amber_low": {
+          "where_you_stand_text": "Basic reconciliations performed but not always timely. Costing method defined. Cost rollups happen but irregular. Some variance review. Posting controls exist but enforcement inconsistent. Finance process maturing.",
+          "focus_next_steps": [
+            "Automate sub-ledger reconciliation reports and set tolerance thresholds",
+            "Formalize cost rollup cadence (quarterly minimum) with clear ownership",
+            "Expand variance analysis to include root cause and corrective actions",
+            "Tighten posting controls with automated period close workflows",
+            "Train finance team on costing methods and variance analysis techniques"
+          ],
+          "verify_evidence": [
+            "Review reconciliation timeliness and variance resolution tracking",
+            "Check cost rollup frequency and impact on margin calculations",
+            "Audit posting access controls and period lock compliance"
+          ]
+        },
+        "band_amber_high": {
+          "where_you_stand_text": "Strong financial controls. Regular reconciliations with timely resolution. Costing accurate and consistent. Variances reviewed with owners. Good posting discipline. Finance processes well-controlled.",
+          "focus_next_steps": [
+            "Implement continuous reconciliation and automate variance alerts",
+            "Optimize cost allocation methods - consider activity-based costing where applicable",
+            "Benchmark financial close cycle and target top-quartile performance",
+            "Strengthen management accounting with profitability analysis by product/customer",
+            "Prepare for external audits with comprehensive documentation"
+          ],
+          "verify_evidence": [
+            "Review close cycle time trends and reconciliation accuracy metrics",
+            "Validate costing accuracy through gross margin analysis and variance trends",
+            "Check internal audit findings and management response tracking"
+          ]
+        },
+        "band_green": {
+          "where_you_stand_text": "Excellent financial controls and reporting. Real-time reconciliation. Advanced costing methods. Proactive variance management. Strong governance. Clean audits. Finance is strategic business partner.",
+          "focus_next_steps": [
+            "Implement soft close and continuous accounting practices",
+            "Use predictive analytics for variance forecasting and margin optimization",
+            "Automate financial reporting with real-time dashboards for leadership",
+            "Benchmark financial operations maturity externally",
+            "Share finance excellence practices across organization and industry"
+          ],
+          "verify_evidence": [
+            "Review close cycle time (target <3 days), reconciliation automation rate",
+            "Validate that financial analytics are used proactively for decision support",
+            "Check for external recognition of finance excellence (awards, certifications)"
+          ]
+        }
+      }
+    },
+    {
+      "pillar": "P5",
+      "pillarName": "Master Data Quality",
+      "bands": {
+        "band_red": {
+          "where_you_stand_text": "No master data ownership. Naming conventions inconsistent. High duplicates. Critical fields missing. No change control. Data chaos impacts all processes. High risk of transaction failures and planning errors.",
+          "focus_next_steps": [
+            "Appoint master data owner and data stewards by domain immediately",
+            "Document naming standards for items, suppliers, customers (1-page guide)",
+            "Run duplicate detection and merge top 20 duplicate items this month",
+            "Make critical fields mandatory (UOM, product group, lead time, cost)",
+            "Implement approval workflow for new item creation"
+          ],
+          "verify_evidence": [
+            "Check for data governance charter and data owner assignments",
+            "Run data quality reports - measure completeness, accuracy, duplicate rates",
+            "Audit data entry process and validation rules in ERP"
+          ]
+        },
+        "band_amber_low": {
+          "where_you_stand_text": "Basic data standards exist but not consistently enforced. Some duplicates. Data completeness improving. Change process informal. Data quality issues still cause problems but decreasing.",
+          "focus_next_steps": [
+            "Formalize data governance with regular steward meetings",
+            "Implement data quality validation at point of entry",
+            "Launch quarterly data cleanup campaigns to improve completeness",
+            "Add fuzzy matching for duplicate prevention at creation",
+            "Measure and publish data quality KPIs (completeness, accuracy, duplicates)"
+          ],
+          "verify_evidence": [
+            "Review data quality score trends over time",
+            "Check data steward meeting minutes and action tracking",
+            "Audit new item creation for standards compliance"
+          ]
+        },
+        "band_amber_high": {
+          "where_you_stand_text": "Good data quality with active governance. Strong naming standards. Duplicates rare. High completeness. Change control working. Data quality measured and improving. Minor issues remain.",
+          "focus_next_steps": [
+            "Implement master data management (MDM) platform for enterprise-wide consistency",
+            "Use AI/ML for intelligent duplicate detection and data enrichment",
+            "Expand data quality monitoring to include timeliness and consistency",
+            "Benchmark data maturity and target world-class data quality",
+            "Integrate data quality checks into all business processes"
+          ],
+          "verify_evidence": [
+            "Review data quality KPIs - completeness >95%, duplicates <1%, accuracy >98%",
+            "Validate that data quality is measured and reported to leadership",
+            "Check for continuous improvement initiatives in data management"
+          ]
+        },
+        "band_green": {
+          "where_you_stand_text": "Excellent master data quality. Comprehensive governance. Standards consistently applied. Near-zero duplicates. Complete and accurate data. Advanced MDM in place. Data is trusted business asset.",
+          "focus_next_steps": [
+            "Implement data quality as a service with real-time monitoring",
+            "Use data analytics to drive business insights and decisions",
+            "Share data excellence practices with partners and across industry",
+            "Leverage data for AI/ML initiatives and digital transformation",
+            "Maintain top-quartile data maturity through continuous innovation"
+          ],
+          "verify_evidence": [
+            "Review data quality KPIs - all >98% accuracy, completeness, consistency",
+            "Validate MDM platform effectiveness and user adoption",
+            "Check for business outcomes driven by high-quality data (e.g., better forecasts)"
+          ]
+        }
+      }
+    },
+    {
+      "pillar": "P6",
+      "pillarName": "Shopfloor & Operations",
+      "bands": {
+        "band_red": {
+          "where_you_stand_text": "Unreliable shopfloor data. Labor and scrap not captured properly. Quality holds block dispatch randomly. Downtime not tracked. No work instructions at point of work. WIP visibility poor. Operations flying blind.",
+          "focus_next_steps": [
+            "Implement daily shopfloor data validation by supervisor",
+            "Define and document QC hold/release process with clear criteria",
+            "Start downtime logging for top 5 critical machines immediately",
+            "Post work instructions at each workstation - laminate and make visible",
+            "Assign operations manager to own shopfloor data quality"
+          ],
+          "verify_evidence": [
+            "Audit shopfloor data accuracy - compare reported vs actual for sample jobs",
+            "Check QC hold process documentation and hold time tracking",
+            "Verify work instructions availability and currency at workstations"
+          ]
+        },
+        "band_amber_low": {
+          "where_you_stand_text": "Some shopfloor data collection but gaps remain. Basic quality process defined. Downtime tracked for some equipment. Work instructions exist but not always current or accessible. Operations visibility improving.",
+          "focus_next_steps": [
+            "Expand real-time data collection - implement barcode/tablet entry",
+            "Standardize quality inspection process with risk-based sampling",
+            "Roll out downtime tracking to all critical equipment with reason codes",
+            "Digitize work instructions and make accessible via kiosks or tablets",
+            "Measure shopfloor data quality and publish metrics weekly"
+          ],
+          "verify_evidence": [
+            "Review labor reporting accuracy vs payroll",
+            "Check QC inspection cycle time and hold release timeliness",
+            "Audit downtime capture compliance and reason code usage"
+          ]
+        },
+        "band_amber_high": {
+          "where_you_stand_text": "Good shopfloor data quality. Automated data collection in place. Quality process controlled. Downtime tracked consistently. Digital work instructions available. Operations well-informed and improving.",
+          "focus_next_steps": [
+            "Implement OEE monitoring with real-time dashboards",
+            "Use statistical process control for quality management",
+            "Analyze downtime patterns and launch targeted reliability improvements",
+            "Enhance work instructions with video/AR for complex tasks",
+            "Benchmark operational excellence and target best practices"
+          ],
+          "verify_evidence": [
+            "Review OEE metrics and improvement trends",
+            "Validate real-time data collection coverage and accuracy",
+            "Check for evidence of continuous improvement driven by shopfloor data"
+          ]
+        },
+        "band_green": {
+          "where_you_stand_text": "Excellent shopfloor visibility. Real-time data from IIoT sensors. Proactive quality management. Predictive maintenance. Interactive digital work instructions. World-class operations performance.",
+          "focus_next_steps": [
+            "Implement AI-driven quality prediction and anomaly detection",
+            "Use digital twin simulation for operations optimization",
+            "Share operational excellence practices across sites and industry",
+            "Leverage shopfloor data for supply chain optimization",
+            "Maintain top-quartile OEE through continuous innovation"
+          ],
+          "verify_evidence": [
+            "Review OEE performance (target >85% world-class)",
+            "Validate IIoT deployment and data utilization for decision-making",
+            "Check for external recognition of manufacturing excellence"
+          ]
+        }
+      }
+    },
+    {
+      "pillar": "P7",
+      "pillarName": "Technical Readiness",
+      "bands": {
+        "band_red": {
+          "where_you_stand_text": "No customization inventory. Code changes uncontrolled. No version control. Environments not separated. No testing. High technical debt. Upgrade risk extremely high. Potential production outages.",
+          "focus_next_steps": [
+            "Inventory all customizations (BPM, UD tables, reports, integrations) this month",
+            "Implement Git version control for all custom code immediately",
+            "Separate DEV/UAT/PROD environments - stop direct PROD changes",
+            "Create regression test checklist for top 10 critical processes",
+            "Assign IT manager to establish technical governance"
+          ],
+          "verify_evidence": [
+            "Check for customization register with owner and purpose documentation",
+            "Audit code deployment process - verify environment separation",
+            "Review testing evidence before recent production deployments"
+          ]
+        },
+        "band_amber_low": {
+          "where_you_stand_text": "Customization list exists but incomplete. Some version control. Environments separated but deployment process informal. Basic testing. Technical debt accumulating. Upgrade planning will be challenging.",
+          "focus_next_steps": [
+            "Complete customization register with complexity rating and upgrade impact",
+            "Formalize code review and deployment approval process",
+            "Expand test coverage to 20+ regression scenarios",
+            "Document technical architecture and integration landscape",
+            "Assess and prioritize technical debt reduction initiatives"
+          ],
+          "verify_evidence": [
+            "Review customization complexity and upgrade impact assessments",
+            "Check code review coverage and deployment success rate",
+            "Audit test library completeness for critical business processes"
+          ]
+        },
+        "band_amber_high": {
+          "where_you_stand_text": "Good technical controls. Customizations documented and managed. Version control standard. Environment strategy working. Regular testing. Technical debt tracked. Upgrade readiness improving.",
+          "focus_next_steps": [
+            "Implement CI/CD pipeline for automated testing and deployment",
+            "Retire or refactor high-risk customizations to reduce technical debt",
+            "Automate regression testing for faster release cycles",
+            "Benchmark technical architecture against industry standards",
+            "Prepare detailed upgrade impact analysis and testing plan"
+          ],
+          "verify_evidence": [
+            "Review technical debt tracking and reduction progress",
+            "Validate test automation coverage and deployment frequency",
+            "Check upgrade impact analysis completeness and accuracy"
+          ]
+        },
+        "band_green": {
+          "where_you_stand_text": "Excellent technical foundation. Minimal customizations. Full DevOps practices. Comprehensive automated testing. Low technical debt. Modern architecture. Upgrade and cloud migration ready.",
+          "focus_next_steps": [
+            "Implement infrastructure as code and container orchestration",
+            "Use platform capabilities instead of customizations wherever possible",
+            "Continuously monitor and optimize technical architecture",
+            "Share DevOps best practices across organization",
+            "Lead technical excellence initiatives and mentor other teams"
+          ],
+          "verify_evidence": [
+            "Review technical KPIs - deployment frequency, MTTR, change failure rate",
+            "Validate that technical architecture is modern and scalable",
+            "Check for industry recognition of technical excellence"
+          ]
+        }
+      }
+    },
+    {
+      "pillar": "P8",
+      "pillarName": "Reporting & Analytics",
+      "bands": {
+        "band_red": {
+          "where_you_stand_text": "Reports slow and unreliable. Heavy Excel use for manual fixes. No agreed KPIs. Exception reports missing. Data not trusted. Decisions made on gut feel. Analytics capability near zero.",
+          "focus_next_steps": [
+            "Identify top 5 broken reports and fix data quality issues immediately",
+            "Define core operational KPIs with leadership consensus (OTIF, OEE, inventory turns)",
+            "Create 3 daily exception reports (MRP, shortages, late operations)",
+            "Optimize report performance - investigate and fix slow queries",
+            "Establish BI steering committee to prioritize analytics needs"
+          ],
+          "verify_evidence": [
+            "Audit report usage vs Excel exports - identify distrust patterns",
+            "Check for KPI definition document and calculation standards",
+            "Review exception report usage and action tracking"
+          ]
+        },
+        "band_amber_low": {
+          "where_you_stand_text": "Some reports working but many still need Excel massaging. Basic KPIs defined. Limited exception reporting. Data trust improving. Analytics beginning to inform decisions.",
+          "focus_next_steps": [
+            "Reduce Excel dependency - train users on self-service reporting",
+            "Standardize KPI calculations and automate KPI dashboards",
+            "Expand exception reporting to cover all critical processes",
+            "Implement report performance monitoring and optimization",
+            "Measure report adoption and user satisfaction quarterly"
+          ],
+          "verify_evidence": [
+            "Review report performance metrics and user satisfaction scores",
+            "Check KPI dashboard adoption and usage frequency",
+            "Audit exception report effectiveness - measure response time and closure rate"
+          ]
+        },
+        "band_amber_high": {
+          "where_you_stand_text": "Good reporting foundation. Most reports trusted and used. KPIs consistently measured. Exception reporting working well. Growing analytics capability. Data-driven culture emerging.",
+          "focus_next_steps": [
+            "Implement modern BI platform with self-service capabilities",
+            "Develop predictive analytics for demand, quality, maintenance",
+            "Create real-time operational dashboards for leadership",
+            "Benchmark analytics maturity and expand advanced use cases",
+            "Build analytics center of excellence to support organization"
+          ],
+          "verify_evidence": [
+            "Review analytics platform adoption and self-service usage rates",
+            "Validate that KPIs are reviewed regularly by leadership and drive actions",
+            "Check for advanced analytics use cases (forecasting, optimization)"
+          ]
+        },
+        "band_green": {
+          "where_you_stand_text": "Excellent analytics capability. Real-time dashboards. Advanced analytics and AI in use. Data fully trusted. Strong self-service adoption. Data-driven decision making embedded in culture.",
+          "focus_next_steps": [
+            "Implement AI/ML for automated insights and recommendations",
+            "Expand analytics to supply chain partners and customers",
+            "Use prescriptive analytics for optimization and simulation",
+            "Share analytics best practices across industry",
+            "Maintain top-quartile analytics maturity through continuous innovation"
+          ],
+          "verify_evidence": [
+            "Review analytics KPIs - self-service adoption, insight generation, ROI",
+            "Validate AI/ML use cases and business impact",
+            "Check for external recognition of analytics excellence"
+          ]
+        }
+      }
+    },
+    {
+      "pillar": "P9",
+      "pillarName": "Integration Health",
+      "bands": {
+        "band_red": {
+          "where_you_stand_text": "No integration inventory. Interfaces undocumented. Frequent failures with manual recovery. Direct database writes. No monitoring or alerts. Integration chaos causes business disruptions.",
+          "focus_next_steps": [
+            "Create integration inventory with owner, frequency, and failure handling",
+            "Set up basic integration monitoring with email alerts for failures",
+            "Identify direct DB write interfaces and assess upgrade risk",
+            "Document integration runbooks for critical interfaces",
+            "Assign IT owner for integration architecture and governance"
+          ],
+          "verify_evidence": [
+            "Check for integration register with complete documentation",
+            "Audit integration failure logs and recovery procedures",
+            "Review interfaces for direct DB access vs API usage"
+          ]
+        },
+        "band_amber_low": {
+          "where_you_stand_text": "Basic integration documentation exists. Some monitoring in place. Manual recovery still common. Mix of DB writes and API calls. Integration reliability inconsistent.",
+          "focus_next_steps": [
+            "Implement retry logic and error handling for all critical integrations",
+            "Create integration health dashboard with uptime and error metrics",
+            "Prioritize risky interfaces for refactoring to supported APIs",
+            "Establish integration SLAs and measure performance",
+            "Train support team on integration troubleshooting"
+          ],
+          "verify_evidence": [
+            "Review integration uptime metrics and MTTR for incidents",
+            "Check integration architecture for API adoption rate",
+            "Audit integration incident logs and root cause analysis"
+          ]
+        },
+        "band_amber_high": {
+          "where_you_stand_text": "Good integration controls. Most interfaces use APIs. Proactive monitoring. Automated retry and alerting. Integration reliability strong. Technical debt being reduced.",
+          "focus_next_steps": [
+            "Implement integration platform (ESB or API management) for central governance",
+            "Automate integration testing and deployment",
+            "Eliminate remaining direct DB interfaces through refactoring",
+            "Benchmark integration architecture against industry standards",
+            "Prepare integration migration plan for cloud/upgrade"
+          ],
+          "verify_evidence": [
+            "Review integration reliability metrics (>99% uptime target)",
+            "Validate that integration platform is deployed and effective",
+            "Check integration testing coverage and automation rate"
+          ]
+        },
+        "band_green": {
+          "where_you_stand_text": "Excellent integration architecture. Modern API-first approach. Self-healing integrations. Comprehensive monitoring. Near-perfect reliability. Integration excellence enables business agility.",
+          "focus_next_steps": [
+            "Implement microservices and event-driven architecture",
+            "Use AI for predictive failure detection and auto-remediation",
+            "Expand integration capabilities to partners and IoT devices",
+            "Share integration best practices across organization and industry",
+            "Maintain top-quartile integration reliability through continuous improvement"
+          ],
+          "verify_evidence": [
+            "Review integration KPIs - uptime >99.9%, MTTR <15min, zero manual intervention",
+            "Validate modern integration architecture deployment",
+            "Check for industry recognition of integration excellence"
+          ]
+        }
+      }
+    },
+    {
+      "pillar": "P10",
+      "pillarName": "Security & Controls",
+      "bands": {
+        "band_red": {
+          "where_you_stand_text": "Widespread admin access. No least-privilege principle. SoD conflicts unmanaged. Access controls weak. High fraud and error risk. Audit findings likely. Compliance exposure.",
+          "focus_next_steps": [
+            "Remove admin rights from non-admin users immediately",
+            "Run SoD conflict report and remediate critical issues within 2 weeks",
+            "Define role-based access matrix with least-privilege principle",
+            "Implement access request and approval workflow",
+            "Assign security officer to own access governance"
+          ],
+          "verify_evidence": [
+            "Audit user access rights - check for over-privileged accounts",
+            "Review SoD conflict report for high-risk combinations",
+            "Check access request logs and approval evidence"
+          ]
+        },
+        "band_amber_low": {
+          "where_you_stand_text": "Basic access controls in place. Some SoD conflicts identified. Role templates exist but not consistently used. Access reviews infrequent. Controls improving but gaps remain.",
+          "focus_next_steps": [
+            "Implement quarterly access reviews with manager attestation",
+            "Define and monitor compensating controls for SoD conflicts",
+            "Automate access provisioning using role templates",
+            "Track privileged access usage and implement just-in-time access",
+            "Measure access compliance rate and track improvement"
+          ],
+          "verify_evidence": [
+            "Review access review completion rates and findings",
+            "Check compensating controls documentation for SoD conflicts",
+            "Audit role template usage and access provisioning accuracy"
+          ]
+        },
+        "band_amber_high": {
+          "where_you_stand_text": "Strong access controls. Regular access reviews. SoD conflicts managed with controls. Role-based access mostly implemented. Good security posture. Minor refinements needed.",
+          "focus_next_steps": [
+            "Implement continuous access monitoring with AI anomaly detection",
+            "Expand SoD monitoring to cover additional risk scenarios",
+            "Implement identity governance platform for enterprise-wide consistency",
+            "Benchmark security maturity and target top quartile",
+            "Prepare for external security audit with comprehensive documentation"
+          ],
+          "verify_evidence": [
+            "Review security KPIs - access review completion, SoD compliance, incidents",
+            "Validate that access monitoring is effective and findings are addressed",
+            "Check for clean internal/external audit results"
+          ]
+        },
+        "band_green": {
+          "where_you_stand_text": "Excellent security and controls. Comprehensive identity governance. Continuous monitoring. Minimal SoD conflicts. Strong audit posture. Security excellence enables risk-free operations.",
+          "focus_next_steps": [
+            "Implement zero-trust security architecture",
+            "Use behavioral analytics for advanced threat detection",
+            "Expand security controls to cloud and mobile",
+            "Share security best practices across industry",
+            "Maintain top-quartile security maturity through continuous improvement"
+          ],
+          "verify_evidence": [
+            "Review security KPIs - all green, zero critical audit findings",
+            "Validate advanced security controls deployment and effectiveness",
+            "Check for industry recognition of security excellence (certifications)"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1257 @@
+'use client';
+
+import { useEffect, useMemo, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { useToast } from '@/hooks/use-toast';
+
+import Tilt from '@/components/Tilt';
+import { useRevealOnScroll } from '@/components/useRevealOnScroll';
+
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Textarea } from '@/components/ui/textarea';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Progress } from '@/components/ui/progress';
+
+import PillarInfoPopover from '@/components/PillarInfoPopover';
+import QuestionHelpPanel from '@/components/QuestionHelpPanel';
+import QuestionGuidanceSections from '@/components/QuestionGuidanceSections';
+
+import {
+  Shield,
+  TrendingUp,
+  Users,
+  Database,
+  Settings as SettingsIcon,
+  Zap,
+  LineChart,
+  Network,
+  Lock,
+  CheckCircle2,
+  AlertCircle,
+  ArrowRight,
+  Cloud,
+  Layers,
+  Sparkles,
+  RefreshCcw,
+  Workflow,
+  FileSpreadsheet
+} from 'lucide-react';
+
+/* =========================================================
+   Small helper UI blocks (kept inside this file for ease)
+   ========================================================= */
+
+function Section({ id, title, subtitle, children, className = '' }) {
+  return (
+    <section id={id} className={`py-10 md:py-12 ${className}`}>
+      {(title || subtitle) && (
+        <div className="text-center mb-8 cr-reveal">
+          {title && <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-100">{title}</h2>}
+          {subtitle && <p className="mt-2 text-slate-200/75 max-w-3xl mx-auto">{subtitle}</p>}
+        </div>
+      )}
+      {children}
+    </section>
+  );
+}
+
+function GlassCard({ className = '', children }) {
+  return <div className={`cr-glass cr-glow ${className}`}>{children}</div>;
+}
+
+function GlowRing({ value = '72', label = 'Health Score' }) {
+  return (
+    <div className="relative">
+      <div
+        className="absolute -inset-3 rounded-full blur-2xl opacity-70"
+        style={{
+          background:
+            'radial-gradient(circle at 50% 50%, rgba(34,211,238,.55), rgba(59,130,246,.25), transparent 65%)'
+        }}
+      />
+      <div className="relative h-24 w-24 md:h-28 md:w-28 rounded-full border border-white/15 bg-white/5 backdrop-blur flex flex-col items-center justify-center">
+        <div className="text-3xl md:text-4xl font-extrabold text-slate-100">{value}</div>
+        <div className="text-[10px] md:text-xs text-slate-200/70">{label}</div>
+      </div>
+    </div>
+  );
+}
+
+function AnimatedBar({ label, value, tone = 'cyan' }) {
+  const [on, setOn] = useState(false);
+
+  useEffect(() => {
+    const t = setTimeout(() => setOn(true), 80);
+    return () => clearTimeout(t);
+  }, []);
+
+  const colors = useMemo(() => {
+    if (tone === 'green') return 'from-emerald-400 to-emerald-200';
+    if (tone === 'amber') return 'from-amber-400 to-amber-200';
+    if (tone === 'red') return 'from-rose-500 to-rose-300';
+    if (tone === 'blue') return 'from-blue-500 to-cyan-300';
+    return 'from-cyan-400 to-blue-400';
+  }, [tone]);
+
+  return (
+    <div className="space-y-1">
+      <div className="flex items-center justify-between text-xs text-slate-200/75">
+        <span>{label}</span>
+        <span className="tabular-nums">{value}%</span>
+      </div>
+      <div className="h-2.5 rounded-full bg-white/10 overflow-hidden">
+        <div
+          className={`h-full rounded-full bg-gradient-to-r ${colors} transition-all duration-1000`}
+          style={{ width: on ? `${value}%` : '0%' }}
+        />
+      </div>
+    </div>
+  );
+}
+
+function HoverChip({ icon: Icon, title, desc }) {
+  return (
+    <div className="cr-reveal">
+      <Tilt>
+        <GlassCard className="cr-hoverlift p-5 md:p-6">
+          <div className="flex items-start gap-3">
+            <div className="h-11 w-11 rounded-2xl border border-white/15 bg-white/5 flex items-center justify-center">
+              <Icon className="w-5 h-5 text-cyan-200" />
+            </div>
+            <div>
+              <div className="text-lg font-bold text-slate-100">{title}</div>
+              <div className="mt-1 text-sm text-slate-200/70">{desc}</div>
+            </div>
+          </div>
+          <div className="mt-4 h-px bg-white/10" />
+          <div className="mt-4 text-xs text-slate-200/60 flex items-center gap-2">
+            <Sparkles className="w-4 h-4" />
+            Hover to see glow. Tilt for premium feel.
+          </div>
+        </GlassCard>
+      </Tilt>
+    </div>
+  );
+}
+
+function OutcomeItem({ n, text }) {
+  return (
+    <div className="cr-reveal">
+      <Tilt>
+        <GlassCard className="cr-hoverlift p-4">
+          <div className="flex items-center gap-3">
+            <div className="h-9 w-9 rounded-xl bg-white/5 border border-white/15 flex items-center justify-center font-bold text-slate-100">
+              {n}
+            </div>
+            <div className="text-sm md:text-[15px] text-slate-100">{text}</div>
+          </div>
+        </GlassCard>
+      </Tilt>
+    </div>
+  );
+}
+
+/* =========================================================
+   Main page
+   ========================================================= */
+
+export default function Home() {
+  const router = useRouter();
+  const { toast } = useToast();
+
+  // Scroll reveal (re-animates on re-enter)
+  useRevealOnScroll('.cr-reveal', 0.14);
+
+  const [view, setView] = useState('landing'); // landing, leadCapture, assessment, results
+  const [settings, setSettings] = useState(null);
+  const [aboutUs, setAboutUs] = useState(null);
+  const [contactUs, setContactUs] = useState(null);
+
+  const [assessmentId, setAssessmentId] = useState(null);
+  const [questions, setQuestions] = useState([]);
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [answers, setAnswers] = useState({});
+  const [results, setResults] = useState(null);
+  const [leadData, setLeadData] = useState({});
+
+  // UI states
+  const [showFrameworkTip, setShowFrameworkTip] = useState(false);
+
+  useEffect(() => {
+    loadSettings();
+    loadAboutUs();
+    loadContactUs();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const loadSettings = async () => {
+    try {
+      const res = await fetch('/api/settings');
+      const data = await res.json();
+      setSettings(data.settings);
+    } catch (e) {
+      console.error('Error loading settings:', e);
+    }
+  };
+
+  const loadAboutUs = async () => {
+    try {
+      const res = await fetch('/api/admin/about');
+      const data = await res.json();
+      setAboutUs(data.aboutUs);
+    } catch (e) {
+      console.error('Error loading about us:', e);
+    }
+  };
+
+  const loadContactUs = async () => {
+    try {
+      const res = await fetch('/api/admin/contact');
+      const data = await res.json();
+      setContactUs(data.contactUs);
+    } catch (e) {
+      console.error('Error loading contact us:', e);
+    }
+  };
+
+  const loadQuestions = async () => {
+    try {
+      const res = await fetch('/api/questions');
+      const data = await res.json();
+      setQuestions(data.questions || []);
+      return data.questions || [];
+    } catch (e) {
+      console.error('Error loading questions:', e);
+      return [];
+    }
+  };
+
+  const getQuestionKey = (q) => q?.id || q?.qid;
+
+  const handleStartAssessment = async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+
+    const data = {
+      name: formData.get('name'),
+      email: formData.get('email'),
+      companyName: formData.get('companyName'),
+      role: formData.get('role'),
+      erp: formData.get('erp') || '',
+      epicorVersion: formData.get('epicorVersion') || '',
+      timeline: formData.get('timeline') || ''
+    };
+
+    setLeadData(data);
+
+    try {
+      const res = await fetch('/api/start-assessment', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+
+      const result = await res.json();
+      if (!res.ok || !result.success) throw new Error(result.error || 'Unable to start assessment');
+
+      setAssessmentId(result.assessmentId);
+
+      const loaded = await loadQuestions();
+      if (!loaded.length) throw new Error('Questions are unavailable right now. Please try again.');
+
+      setView('assessment');
+      setCurrentQuestionIndex(0);
+
+      // Restore answers if exists
+      try {
+        const r2 = await fetch(`/api/assessments/${result.assessmentId}`);
+        if (!r2.ok) throw new Error('Failed to load saved answers');
+        const assessmentData = await r2.json();
+
+        const restored = (assessmentData.answers || []).reduce((acc, ans) => {
+          acc[ans.questionId] = { questionId: ans.questionId, score: ans.score, notes: ans.notes || '' };
+          return acc;
+        }, {});
+        setAnswers(restored);
+
+        const nextIdx = loaded.findIndex((qq) => {
+          const k = getQuestionKey(qq);
+          return restored[k]?.score === undefined || restored[k]?.score === null;
+        });
+
+        setCurrentQuestionIndex(nextIdx === -1 ? Math.max(loaded.length - 1, 0) : nextIdx);
+      } catch (resumeErr) {
+        console.error('Error restoring saved answers:', resumeErr);
+      }
+    } catch (err) {
+      console.error(err);
+      toast({
+        title: 'Unable to begin assessment',
+        description: err.message || 'Please try again.',
+        variant: 'destructive'
+      });
+    }
+  };
+
+  const handleAnswerChange = (questionId, score, notes = '') => {
+    if (!questionId) return;
+    setAnswers((prev) => ({
+      ...prev,
+      [questionId]: { questionId, score: parseInt(score, 10), notes }
+    }));
+  };
+
+  const saveProgress = async (showSuccess = false) => {
+    if (!assessmentId) {
+      toast({ title: 'Save unavailable', description: 'Assessment is not started yet.', variant: 'destructive' });
+      return false;
+    }
+    try {
+      const answerList = Object.values(answers);
+      const res = await fetch('/api/save-answers', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ assessmentId, answers: answerList })
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.error || 'Failed to save draft');
+      }
+      if (showSuccess) toast({ title: 'Draft saved', description: 'Your progress has been saved.' });
+      return true;
+    } catch (err) {
+      toast({ title: 'Save failed', description: err.message || 'Unable to save draft.', variant: 'destructive' });
+      return false;
+    }
+  };
+
+  const handleBackToMain = async () => {
+    await saveProgress(false);
+    setView('landing');
+  };
+
+  const handleSaveDraft = async () => {
+    await saveProgress(true);
+  };
+
+  const handleNext = async () => {
+    await saveProgress(false);
+    if (currentQuestionIndex < questions.length - 1) setCurrentQuestionIndex((p) => p + 1);
+    else await completeAssessment();
+  };
+
+  const handlePrevious = () => {
+    if (currentQuestionIndex > 0) setCurrentQuestionIndex((p) => p - 1);
+  };
+
+  const completeAssessment = async () => {
+    try {
+      const res = await fetch('/api/calculate-results', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ assessmentId })
+      });
+      const data = await res.json();
+      if (data.success) {
+        setResults(data.results);
+        setView('results');
+      }
+    } catch (e) {
+      console.error('Error calculating results:', e);
+    }
+  };
+
+  const currentQuestion = questions[currentQuestionIndex];
+  const currentQuestionKey = getQuestionKey(currentQuestion);
+  const progress = questions.length ? ((currentQuestionIndex + 1) / questions.length) * 100 : 0;
+
+  const pillarIcons = {
+    P1: Shield,
+    P2: TrendingUp,
+    P3: Database,
+    P4: FileSpreadsheet,
+    P5: Users,
+    P6: SettingsIcon,
+    P7: Zap,
+    P8: LineChart,
+    P9: Network,
+    P10: Lock
+  };
+
+  const getPillarIcon = (pillar) => {
+    const Icon = pillarIcons[pillar] || Shield;
+    return <Icon className="w-4 h-4" />;
+  };
+
+  const scrollTo = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  // ---------- LANDING ----------
+  if (view === 'landing') {
+    return (
+      <div className="min-h-screen">
+        {/* Top nav (same style for all pages) */}
+        <header className="sticky top-0 z-50 border-b border-white/10 bg-black/15 backdrop-blur-xl">
+          <div className="container mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="/" className="flex items-center gap-3">
+              <div className="h-10 w-10 rounded-2xl border border-white/15 bg-white/5 flex items-center justify-center">
+                <Cloud className="w-5 h-5 text-cyan-200" />
+              </div>
+              <div className="leading-tight">
+                <div className="font-extrabold text-slate-100">CloudReady</div>
+                <div className="text-xs text-slate-200/60">ERP Validation</div>
+              </div>
+            </a>
+
+            <nav className="hidden md:flex items-center gap-6 text-sm text-slate-200/70">
+              <button className="hover:text-slate-100 transition" onClick={() => scrollTo('framework')}>Framework</button>
+              <button className="hover:text-slate-100 transition" onClick={() => scrollTo('sample')}>Sample</button>
+              <button className="hover:text-slate-100 transition" onClick={() => scrollTo('pricing')}>Pricing</button>
+              <a className="hover:text-slate-100 transition" href="/admin">Admin</a>
+            </nav>
+
+            <Button onClick={() => setView('leadCapture')} className="bg-white text-slate-900 hover:bg-white/90">
+              Start ERP Validation
+              <ArrowRight className="w-4 h-4 ml-2" />
+            </Button>
+          </div>
+        </header>
+
+        <main className="container mx-auto px-4 py-10 md:py-14">
+          {/* HERO */}
+          <section className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+            <div className="cr-reveal">
+              <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-100">
+                CloudReady ERP Validation
+              </h1>
+
+              <p className="mt-4 text-lg md:text-xl text-slate-200/85">
+                Confidently validate your ERP’s readiness for cloud, scale, and digital growth.
+              </p>
+
+              <p className="mt-3 text-sm md:text-base text-slate-200/65 max-w-xl">
+                A structured executive assessment that confirms capability maturity, benchmarks readiness,
+                and highlights high-value opportunities.
+              </p>
+
+              <p className="mt-3 text-sm text-slate-200/55">
+                Works across SAP, Oracle, Microsoft, Epicor, Infor, IFS and more.
+              </p>
+
+              {/* Framework pill tooltip */}
+              <div className="mt-6">
+                <div
+                  className="relative inline-block"
+                  onMouseEnter={() => setShowFrameworkTip(true)}
+                  onMouseLeave={() => setShowFrameworkTip(false)}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setShowFrameworkTip((v) => !v)}
+                    className="px-4 py-2 rounded-full border border-white/15 bg-white/5 hover:bg-white/8 text-sm text-slate-100"
+                  >
+                    Proven Validation Framework • 3 Layers • 6 Capability Pillars • 9-Step Executive Assessment
+                  </button>
+
+                  {showFrameworkTip && (
+                    <div className="absolute left-1/2 -translate-x-1/2 top-full mt-3 z-50 w-[320px] md:w-[420px]">
+                      <GlassCard className="p-4">
+                        <div className="grid gap-3 text-sm">
+                          <div className="flex items-start gap-2">
+                            <Layers className="w-4 h-4 text-cyan-200 mt-0.5" />
+                            <div>
+                              <div className="font-bold text-slate-100">3 Layers</div>
+                              <div className="text-slate-200/65">Apps, Data, Platform</div>
+                            </div>
+                          </div>
+                          <div className="flex items-start gap-2">
+                            <Workflow className="w-4 h-4 text-cyan-200 mt-0.5" />
+                            <div>
+                              <div className="font-bold text-slate-100">6 Capability Pillars</div>
+                              <div className="text-slate-200/65">Finance, Supply Chain, Operations, Sales, Service, Analytics</div>
+                            </div>
+                          </div>
+                          <div className="flex items-start gap-2">
+                            <RefreshCcw className="w-4 h-4 text-cyan-200 mt-0.5" />
+                            <div>
+                              <div className="font-bold text-slate-100">9-Step Executive Assessment</div>
+                              <div className="text-slate-200/65">Discover to roadmap with benchmarked outputs.</div>
+                            </div>
+                          </div>
+                        </div>
+                      </GlassCard>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* CTA */}
+              <div className="mt-7 flex flex-col sm:flex-row gap-3">
+                <Button
+                  onClick={() => setView('leadCapture')}
+                  className="bg-white text-slate-900 hover:bg-white/90 h-12 px-6"
+                >
+                  Start ERP Validation
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+
+                <Button
+                  variant="outline"
+                  className="h-12 px-6 border-white/20 text-slate-100 hover:bg-white/10"
+                  onClick={() => scrollTo('sample')}
+                >
+                  View Executive Sample
+                </Button>
+              </div>
+
+              <div className="mt-3 text-xs text-slate-200/55">Takes 8–12 minutes</div>
+            </div>
+
+            {/* Scorecard Preview (single, no duplicate) */}
+            <div className="cr-reveal">
+              <Tilt>
+                <GlassCard className="p-5 md:p-6">
+                  <div className="flex items-start justify-between gap-6">
+                    <div>
+                      <div className="text-sm text-slate-200/70">ERP Cloud Readiness Report</div>
+                      <div className="text-xl md:text-2xl font-extrabold text-slate-100 mt-1">Scorecard Preview</div>
+                      <div className="text-sm text-slate-200/60 mt-1">Executive validation snapshot</div>
+                    </div>
+                    <GlowRing value="72" label="Health Score" />
+                  </div>
+
+                  <div className="mt-5 rounded-2xl border border-amber-300/20 bg-amber-300/10 p-4">
+                    <div className="text-amber-200 font-extrabold">GO with conditions</div>
+                    <div className="text-amber-100/80 text-sm">Address critical items before migration</div>
+                  </div>
+
+                  <div className="mt-5 space-y-3">
+                    <AnimatedBar label="3 Red Pillars" value={81} tone="red" />
+                    <AnimatedBar label="4 Amber Pillars" value={74} tone="amber" />
+                    <AnimatedBar label="3 Green Pillars" value={79} tone="green" />
+                  </div>
+
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {['RAG by pillar', 'Top risks + quick wins', '90-day roadmap'].map((t) => (
+                      <span
+                        key={t}
+                        className="text-xs px-3 py-1 rounded-full border border-white/15 bg-white/5 text-slate-200/75"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </GlassCard>
+              </Tilt>
+            </div>
+          </section>
+
+          {/* Built for leaders driving */}
+          <Section
+            id="leaders"
+            title="Built for leaders driving"
+            subtitle="Use it before a cloud move, during modernization, or after major change."
+          >
+            <div className="grid md:grid-cols-4 gap-4">
+              <HoverChip
+                icon={SettingsIcon}
+                title="ERP Modernization"
+                desc="Structured executive questions across 10 pillars and cloud readiness gates."
+              />
+              <HoverChip
+                icon={Cloud}
+                title="Cloud Migration"
+                desc="RAG status by pillar, readiness benchmarks, and strategic insights."
+              />
+              <HoverChip
+                icon={TrendingUp}
+                title="Post-merger Integration"
+                desc="Standardize process discipline, master data, and governance fast."
+              />
+              <HoverChip
+                icon={Shield}
+                title="Risk & Compliance"
+                desc="Top risks, quick wins, and a 90-day action plan to close gaps."
+              />
+            </div>
+          </Section>
+
+          {/* How it works */}
+          <Section
+            id="framework"
+            title="How ERP Validation Works"
+            subtitle="3 steps. Executive outputs. Minimal time."
+          >
+            <div className="grid md:grid-cols-3 gap-4 max-w-6xl mx-auto">
+              {[
+                { n: 1, t: 'Answer executive questions', d: 'Fast scoring across pillars and gates.', icon: Sparkles },
+                { n: 2, t: 'Generate scorecard & benchmark', d: 'RAG health, readiness index, and risks.', icon: LineChart },
+                { n: 3, t: 'Get value-prioritized roadmap', d: 'Quick wins + 90-day plan with effort hints.', icon: Workflow }
+              ].map(({ n, t, d, icon: Icon }) => (
+                <div key={n} className="cr-reveal">
+                  <Tilt>
+                    <GlassCard className="p-6 cr-hoverlift">
+                      <div className="flex items-center justify-between">
+                        <div className="h-10 w-10 rounded-2xl border border-white/15 bg-white/5 flex items-center justify-center font-extrabold">
+                          {n}
+                        </div>
+                        <div className="h-10 w-10 rounded-2xl border border-white/15 bg-white/5 flex items-center justify-center">
+                          <Icon className="w-5 h-5 text-cyan-200" />
+                        </div>
+                      </div>
+                      <div className="mt-4 font-extrabold text-slate-100">{t}</div>
+                      <div className="mt-1 text-sm text-slate-200/70">{d}</div>
+                    </GlassCard>
+                  </Tilt>
+                </div>
+              ))}
+            </div>
+          </Section>
+
+          {/* Executive outcomes (smaller, clearer, hover highlight) */}
+          <Section
+            id="outcomes"
+            title="Executive Validation Outcomes"
+            subtitle="Clean, export-ready outputs for leadership decisions."
+          >
+            <div className="grid md:grid-cols-2 gap-3 max-w-6xl mx-auto">
+              {[
+                'ERP Capability Score (0–100)',
+                'Cloud Readiness Index',
+                'Pillar-wise Maturity Benchmark',
+                'Strategic Improvement Opportunities',
+                'Value-Prioritized Roadmap',
+                'Investment vs Impact View',
+                'Executive Summary for Leadership',
+                'Export-ready Data (CSV / Email summary)'
+              ].map((t, i) => (
+                <OutcomeItem key={t} n={i + 1} text={t} />
+              ))}
+            </div>
+          </Section>
+
+          {/* Sample section */}
+          <Section
+            id="sample"
+            title="Executive Sample Scorecard"
+            subtitle="See the report feel before you begin."
+          >
+            <div className="max-w-5xl mx-auto">
+              <div className="cr-reveal">
+                <Tilt>
+                  <GlassCard className="p-6 md:p-8">
+                    <div className="flex items-center justify-between gap-6">
+                      <div>
+                        <div className="text-sm text-slate-200/70">ERP Cloud Readiness Report</div>
+                        <div className="text-2xl font-extrabold text-slate-100 mt-1">Sample Company Inc.</div>
+                        <div className="text-sm text-slate-200/60 mt-1">Preview of your final executive output</div>
+                      </div>
+                      <GlowRing value="72" label="Health Score" />
+                    </div>
+
+                    <div className="mt-5 grid md:grid-cols-2 gap-4">
+                      <div className="rounded-2xl border border-amber-300/20 bg-amber-300/10 p-4">
+                        <div className="text-amber-200 font-extrabold text-lg">GO with conditions</div>
+                        <div className="text-amber-100/80 text-sm">Address critical items before migration</div>
+                      </div>
+                      <div className="grid grid-cols-3 gap-3">
+                        {[
+                          { v: 3, t: 'Red', c: 'text-rose-300' },
+                          { v: 4, t: 'Amber', c: 'text-amber-200' },
+                          { v: 3, t: 'Green', c: 'text-emerald-200' }
+                        ].map((x) => (
+                          <div key={x.t} className="rounded-2xl border border-white/12 bg-white/5 p-3 text-center">
+                            <div className={`text-2xl font-extrabold ${x.c}`}>{x.v}</div>
+                            <div className="text-xs text-slate-200/60">{x.t} Pillars</div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="mt-5 space-y-3">
+                      <AnimatedBar label="Process Discipline" value={81} tone="blue" />
+                      <AnimatedBar label="Data Quality" value={74} tone="cyan" />
+                      <AnimatedBar label="Change Readiness" value={79} tone="green" />
+                    </div>
+
+                    <div className="mt-6 flex justify-center">
+                      <Button onClick={() => setView('leadCapture')} className="bg-white text-slate-900 hover:bg-white/90">
+                        Start ERP Validation
+                        <ArrowRight className="w-4 h-4 ml-2" />
+                      </Button>
+                    </div>
+                  </GlassCard>
+                </Tilt>
+              </div>
+            </div>
+          </Section>
+
+          {/* 10 pillars (keep) */}
+          <Section id="pillars" title="10 Manufacturing Pillars" subtitle="Hover to see details.">
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-4 max-w-6xl mx-auto">
+              {[
+                { id: 'P1', name: 'Process Discipline', icon: Shield },
+                { id: 'P2', name: 'Planning Excellence', icon: TrendingUp },
+                { id: 'P3', name: 'Inventory Control', icon: Database },
+                { id: 'P4', name: 'Finance & Costing', icon: FileSpreadsheet },
+                { id: 'P5', name: 'Master Data Quality', icon: Users },
+                { id: 'P6', name: 'Shopfloor & Operations', icon: SettingsIcon },
+                { id: 'P7', name: 'Technical Readiness', icon: Zap },
+                { id: 'P8', name: 'Reporting & Analytics', icon: LineChart },
+                { id: 'P9', name: 'Integration Health', icon: Network },
+                { id: 'P10', name: 'Security & Controls', icon: Lock }
+              ].map((p) => (
+                <div key={p.id} className="cr-reveal">
+                  <PillarInfoPopover pillarId={p.id} triggerClassName="w-full">
+                    <Tilt>
+                      <GlassCard className="p-4 text-center cr-hoverlift">
+                        <p.icon className="w-7 h-7 mx-auto text-cyan-200" />
+                        <div className="mt-2 text-sm font-semibold text-slate-100">{p.name}</div>
+                      </GlassCard>
+                    </Tilt>
+                  </PillarInfoPopover>
+                </div>
+              ))}
+            </div>
+          </Section>
+
+          {/* Pricing (keep same structure, no change requested) */}
+          <Section id="pricing" title="Validation Options" subtitle="Choose self-serve or guided engagement.">
+            <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+              <div className="cr-reveal">
+                <Tilt>
+                  <GlassCard className="p-6 border border-cyan-200/25 cr-hoverlift">
+                    <div className="text-xl font-extrabold text-slate-100">Tier A: Self-Serve</div>
+                    <div className="text-sm text-slate-200/65 mt-1">Complete assessment + full outputs</div>
+                    <div className="mt-4 text-4xl font-extrabold text-emerald-200">FREE</div>
+                    <ul className="mt-4 space-y-2 text-sm text-slate-200/75">
+                      <li>• 40-question assessment</li>
+                      <li>• All outputs + Cloud Gates</li>
+                      <li>• Executive 1-pager PDF</li>
+                      <li>• Email summary + CSV export</li>
+                    </ul>
+                    <Button className="mt-6 w-full bg-white text-slate-900 hover:bg-white/90" onClick={() => setView('leadCapture')}>
+                      Start ERP Validation
+                    </Button>
+                  </GlassCard>
+                </Tilt>
+              </div>
+
+              <div className="cr-reveal">
+                <Tilt>
+                  <GlassCard className="p-6 cr-hoverlift">
+                    <div className="text-xl font-extrabold text-slate-100">Tier B: Guided Review</div>
+                    <div className="text-sm text-slate-200/65 mt-1">Expert-led assessment + action plan</div>
+                    <div className="mt-4 text-2xl font-extrabold text-slate-100">Contact us</div>
+                    <ul className="mt-4 space-y-2 text-sm text-slate-200/75">
+                      <li>• Everything in Tier A</li>
+                      <li>• Expert-facilitated review session</li>
+                      <li>• Custom roadmap workshop</li>
+                      <li>• Stakeholder presentation deck</li>
+                    </ul>
+                    <Button className="mt-6 w-full border-white/20 text-slate-100 hover:bg-white/10" variant="outline" asChild>
+                      <a href={settings?.guidedReviewLink || '#'} target="_blank" rel="noopener noreferrer">
+                        Select Option
+                      </a>
+                    </Button>
+                  </GlassCard>
+                </Tilt>
+              </div>
+
+              <div className="cr-reveal">
+                <Tilt>
+                  <GlassCard className="p-6 cr-hoverlift">
+                    <div className="text-xl font-extrabold text-slate-100">Tier C: Full Audit</div>
+                    <div className="text-sm text-slate-200/65 mt-1">Deep audit + evidence-backed readiness</div>
+                    <div className="mt-4 text-2xl font-extrabold text-slate-100">
+                      {settings?.tierC?.packages ? (settings?.currency === 'AED' ? 'AED 22K–92K' : '₹6L–₹25L') : 'Contact us'}
+                    </div>
+                    <ul className="mt-4 space-y-2 text-sm text-slate-200/75">
+                      <li>• Workshops + data validation</li>
+                      <li>• Technical debt analysis</li>
+                      <li>• Executive + evidence packs</li>
+                      <li>• 6-month roadmap + budget estimates</li>
+                    </ul>
+                    <Button className="mt-6 w-full bg-white text-slate-900 hover:bg-white/90" asChild>
+                      <a href="/tier-c">Select Option</a>
+                    </Button>
+                  </GlassCard>
+                </Tilt>
+              </div>
+            </div>
+          </Section>
+
+          {/* FAQ (reduced) */}
+          <Section id="faq" title="FAQ" subtitle="Short answers. No noise.">
+            <div className="max-w-4xl mx-auto grid gap-3">
+              {[
+                { q: 'How long does the assessment take?', a: 'Typically 8–12 minutes. You can save and resume.' },
+                { q: 'Who should complete this assessment?', a: 'CFOs, COOs, IT Heads, ERP Managers, and program owners.' },
+                { q: 'What ERP systems does this support?', a: 'Manufacturing ERP platforms including Epicor and similar systems.' }
+              ].map((x) => (
+                <div key={x.q} className="cr-reveal">
+                  <Tilt>
+                    <GlassCard className="p-5 cr-hoverlift">
+                      <div className="font-bold text-slate-100">{x.q}</div>
+                      <div className="mt-1 text-sm text-slate-200/70">{x.a}</div>
+                    </GlassCard>
+                  </Tilt>
+                </div>
+              ))}
+            </div>
+          </Section>
+
+          {/* Contact (compact) */}
+          {(contactUs?.email || contactUs?.phone || contactUs?.address) && (
+            <Section id="contact" title="Contact" subtitle="Direct line. No forms.">
+              <div className="max-w-4xl mx-auto cr-reveal">
+                <Tilt>
+                  <GlassCard className="p-6">
+                    <div className="grid md:grid-cols-2 gap-5 text-sm text-slate-200/80">
+                      <div className="space-y-2">
+                        {contactUs.email && (
+                          <div>
+                            <span className="text-slate-200/55">Email:</span>{' '}
+                            <a className="text-slate-100 hover:underline" href={`mailto:${contactUs.email}`}>
+                              {contactUs.email}
+                            </a>
+                          </div>
+                        )}
+                        {contactUs.phone && (
+                          <div>
+                            <span className="text-slate-200/55">Phone:</span>{' '}
+                            <a className="text-slate-100 hover:underline" href={`tel:${contactUs.phone}`}>
+                              {contactUs.phone}
+                            </a>
+                          </div>
+                        )}
+                      </div>
+                      <div className="text-slate-200/75 whitespace-pre-line">{contactUs.address}</div>
+                    </div>
+                  </GlassCard>
+                </Tilt>
+              </div>
+            </Section>
+          )}
+
+          {/* CTA (smaller) */}
+          <section className="py-10">
+            <div className="max-w-5xl mx-auto cr-reveal">
+              <Tilt>
+                <div className="rounded-3xl border border-white/12 bg-black/20 backdrop-blur-xl p-6 md:p-7 text-center">
+                  <div className="text-2xl md:text-3xl font-extrabold text-slate-100">
+                    Validate your ERP foundation before the next transformation step
+                  </div>
+                  <div className="mt-2 text-slate-200/70">
+                    Confirm readiness. Benchmark maturity. Prioritize value.
+                  </div>
+                  <div className="mt-5">
+                    <Button onClick={() => setView('leadCapture')} className="bg-white text-slate-900 hover:bg-white/90">
+                      Start ERP Validation
+                      <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </div>
+                </div>
+              </Tilt>
+            </div>
+          </section>
+
+          {/* Footer (reduced ~30%) */}
+          <footer className="pt-6 pb-8 border-t border-white/10">
+            <div className="max-w-6xl mx-auto">
+              <div className="grid md:grid-cols-3 gap-6">
+                <div className="text-sm text-slate-200/70">
+                  <div className="font-extrabold text-slate-100">CloudReady ERP Validation</div>
+                  <div className="mt-2">
+                    ERP cloud readiness assessment for manufacturing teams. Know risks. Plan migration. Execute clean.
+                  </div>
+                </div>
+
+                <div className="text-sm text-slate-200/70">
+                  <div className="font-bold text-slate-100">Quick Links</div>
+                  <div className="mt-2 space-y-1">
+                    <button className="hover:text-slate-100 block" onClick={() => scrollTo('pillars')}>10 Pillars</button>
+                    <button className="hover:text-slate-100 block" onClick={() => scrollTo('pricing')}>Validation Options</button>
+                    <a className="hover:text-slate-100 block" href="/tier-c">Tier C Full Audit</a>
+                    <a className="hover:text-slate-100 block" href="/admin">Admin Login</a>
+                  </div>
+                </div>
+
+                <div className="text-sm text-slate-200/70">
+                  <div className="font-bold text-slate-100">Contact</div>
+                  <div className="mt-2 space-y-1">
+                    {contactUs?.email ? <div>{contactUs.email}</div> : <div className="text-slate-200/45">Coming soon</div>}
+                    {contactUs?.phone ? <div>{contactUs.phone}</div> : null}
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-6 text-center text-xs text-slate-200/45">
+                © {new Date().getFullYear()} CloudReady ERP Validation. All rights reserved. <span className="mx-2">|</span>
+                3 Layers <span className="mx-1">|</span> 6 Pillars <span className="mx-1">|</span> 9 Steps
+              </div>
+            </div>
+          </footer>
+        </main>
+      </div>
+    );
+  }
+
+  // ---------- LEAD CAPTURE ----------
+  if (view === 'leadCapture') {
+    return (
+      <div className="min-h-screen py-16">
+        <header className="sticky top-0 z-50 border-b border-white/10 bg-black/15 backdrop-blur-xl">
+          <div className="container mx-auto px-4 h-16 flex items-center justify-between">
+            <div className="font-extrabold text-slate-100">CloudReady</div>
+            <Button onClick={() => setView('landing')} variant="outline" className="border-white/20 text-slate-100 hover:bg-white/10">
+              Back
+            </Button>
+          </div>
+        </header>
+
+        <main className="container mx-auto px-4 py-10 md:py-14">
+          <div className="max-w-2xl mx-auto cr-reveal">
+            <Tilt>
+              <GlassCard className="p-6 md:p-8">
+                <div className="text-2xl font-extrabold text-slate-100">Start your assessment</div>
+                <div className="text-sm text-slate-200/65 mt-1">This takes about 8–12 minutes.</div>
+
+                <form onSubmit={handleStartAssessment} className="mt-6 space-y-4">
+                  <div>
+                    <Label htmlFor="name">Full Name *</Label>
+                    <Input id="name" name="name" required />
+                  </div>
+                  <div>
+                    <Label htmlFor="email">Work Email *</Label>
+                    <Input id="email" name="email" type="email" required />
+                  </div>
+                  <div>
+                    <Label htmlFor="companyName">Company Name *</Label>
+                    <Input id="companyName" name="companyName" required />
+                  </div>
+                  <div>
+                    <Label htmlFor="role">Your Role *</Label>
+                    <Select name="role" required>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select your role" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="CFO">CFO</SelectItem>
+                        <SelectItem value="COO">COO</SelectItem>
+                        <SelectItem value="IT_HEAD">IT Head</SelectItem>
+                        <SelectItem value="ERP_MANAGER">ERP Manager</SelectItem>
+                        <SelectItem value="OTHER">Other</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div>
+                      <Label htmlFor="erp">Current ERP (Optional)</Label>
+                      <Input id="erp" name="erp" placeholder="e.g., Epicor, SAP" />
+                    </div>
+                    <div>
+                      <Label htmlFor="epicorVersion">Version (Optional)</Label>
+                      <Input id="epicorVersion" name="epicorVersion" placeholder="e.g., 10.2.700" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <Label htmlFor="timeline">Migration Timeline (Optional)</Label>
+                    <Select name="timeline">
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select timeline" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="0-3">0–3 months</SelectItem>
+                        <SelectItem value="3-6">3–6 months</SelectItem>
+                        <SelectItem value="6-12">6–12 months</SelectItem>
+                        <SelectItem value="12+">12+ months</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div className="flex items-start gap-2 pt-2">
+                    <input type="checkbox" id="consent" required className="mt-1" />
+                    <Label htmlFor="consent" className="text-sm font-normal text-slate-200/80">
+                      I consent to CloudReady storing my assessment data and sending me results via email.
+                    </Label>
+                  </div>
+
+                  <Button type="submit" className="w-full bg-white text-slate-900 hover:bg-white/90 h-11">
+                    Begin Assessment
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </form>
+              </GlassCard>
+            </Tilt>
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  // ---------- ASSESSMENT ----------
+  if (view === 'assessment' && currentQuestion) {
+    return (
+      <div className="min-h-screen">
+        <header className="sticky top-0 z-50 border-b border-white/10 bg-black/15 backdrop-blur-xl">
+          <div className="container mx-auto px-4 h-16 flex items-center justify-between">
+            <div className="font-extrabold text-slate-100">CloudReady Assessment</div>
+            <Button onClick={handleBackToMain} variant="outline" className="border-white/20 text-slate-100 hover:bg-white/10">
+              Back to Main
+            </Button>
+          </div>
+        </header>
+
+        <main className="container mx-auto px-4 py-8">
+          <div className="max-w-6xl mx-auto mb-8 cr-reveal">
+            <div className="flex justify-between text-sm mb-2 text-slate-200/80">
+              <span>Question {currentQuestionIndex + 1} of {questions.length}</span>
+              <span>{Math.round(progress)}% Complete</span>
+            </div>
+            <Progress value={progress} className="h-2" />
+          </div>
+
+          <div className="max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-[320px_minmax(0,760px)_320px] gap-6 lg:gap-8 justify-center">
+            {/* Left */}
+            <div className="order-2 lg:order-1">
+              <div className="sticky top-24">
+                <div className="cr-reveal">
+                  <Tilt>
+                    <GlassCard className="p-4">
+                      <QuestionHelpPanel questionId={currentQuestion.qid} />
+                    </GlassCard>
+                  </Tilt>
+                </div>
+              </div>
+            </div>
+
+            {/* Center */}
+            <div className="order-1 lg:order-2">
+              <div className="cr-reveal">
+                <Tilt>
+                  <GlassCard className="p-0">
+                    <div className="p-6">
+                      <div className="flex items-center gap-2 text-sm text-slate-200/70 mb-2">
+                        <span className="text-cyan-200 font-semibold">{currentQuestion.qid}</span>
+                        <span className="opacity-40">|</span>
+                        <span className="flex items-center gap-2">
+                          {getPillarIcon(currentQuestion.pillar)}
+                          Pillar {currentQuestion.pillar}
+                        </span>
+                        {currentQuestion.gate && (
+                          <>
+                            <span className="opacity-40">|</span>
+                            <span>Gate {currentQuestion.gate}</span>
+                          </>
+                        )}
+                      </div>
+
+                      <div className="text-xl font-extrabold text-slate-100">{currentQuestion.text}</div>
+
+                      {currentQuestion.whyItMatters && (
+                        <div className="mt-2 text-sm text-slate-200/70">
+                          <span className="font-semibold text-slate-100">Why it matters:</span> {currentQuestion.whyItMatters}
+                        </div>
+                      )}
+
+                      <div className="mt-6 space-y-5">
+                        <div>
+                          <Label className="text-base mb-2 block text-slate-100">Select Score (0–4) *</Label>
+                          <Select
+                            value={answers[currentQuestionKey]?.score?.toString() || ''}
+                            onValueChange={(value) =>
+                              handleAnswerChange(currentQuestionKey, value, answers[currentQuestionKey]?.notes)
+                            }
+                          >
+                            <SelectTrigger className="w-full">
+                              <SelectValue placeholder="Choose your score" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="0">0 - Not in place / Major issues</SelectItem>
+                              <SelectItem value="1">1 - Partially defined / Frequent problems</SelectItem>
+                              <SelectItem value="2">2 - Defined but inconsistent</SelectItem>
+                              <SelectItem value="3">3 - Working well / Minor gaps</SelectItem>
+                              <SelectItem value="4">4 - Excellent / Best practice</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+
+                        <div>
+                          <Label htmlFor="notes" className="text-slate-100">Notes (Optional)</Label>
+                          <Textarea
+                            id="notes"
+                            placeholder="Add any context or details..."
+                            value={answers[currentQuestionKey]?.notes || ''}
+                            onChange={(e) =>
+                              handleAnswerChange(currentQuestionKey, answers[currentQuestionKey]?.score || 0, e.target.value)
+                            }
+                            rows={4}
+                          />
+                        </div>
+
+                        <div className="flex gap-3 pt-2">
+                          <Button
+                            type="button"
+                            variant="outline"
+                            onClick={handlePrevious}
+                            disabled={currentQuestionIndex === 0}
+                            className="border-white/20 text-slate-100 hover:bg-white/10"
+                          >
+                            Previous
+                          </Button>
+
+                          <Button
+                            onClick={handleSaveDraft}
+                            variant="outline"
+                            className="flex-1 border-white/20 text-slate-100 hover:bg-white/10"
+                          >
+                            Save Draft
+                          </Button>
+
+                          <Button
+                            onClick={handleNext}
+                            disabled={answers[currentQuestionKey]?.score === undefined || answers[currentQuestionKey]?.score === null}
+                            className="flex-1 bg-white text-slate-900 hover:bg-white/90"
+                          >
+                            {currentQuestionIndex === questions.length - 1 ? 'Complete Assessment' : 'Next'}
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </GlassCard>
+                </Tilt>
+              </div>
+
+              <div className="text-center mt-4 text-sm text-slate-200/70">
+                {Object.keys(answers).length} of {questions.length} answered
+              </div>
+            </div>
+
+            {/* Right */}
+            <div className="order-3">
+              <div className="sticky top-24">
+                <div className="cr-reveal">
+                  <Tilt>
+                    <GlassCard className="p-4">
+                      <QuestionGuidanceSections questionId={currentQuestion.qid} />
+                    </GlassCard>
+                  </Tilt>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  // ---------- RESULTS ----------
+  if (view === 'results' && results) {
+    return (
+      <div className="min-h-screen">
+        <header className="sticky top-0 z-50 border-b border-white/10 bg-black/15 backdrop-blur-xl">
+          <div className="container mx-auto px-4 h-16 flex items-center justify-between">
+            <div className="font-extrabold text-slate-100">CloudReady Results</div>
+            <Button onClick={() => setView('landing')} className="bg-white text-slate-900 hover:bg-white/90">
+              Start New
+            </Button>
+          </div>
+        </header>
+
+        <main className="container mx-auto px-4 py-10 md:py-14">
+          <div className="text-center mb-10 cr-reveal">
+            <h1 className="text-4xl font-extrabold text-slate-100">Your Results</h1>
+            <p className="text-slate-200/70 mt-2">Assessment completed for {leadData.companyName}</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6 max-w-6xl mx-auto mb-8">
+            <div className="cr-reveal">
+              <Tilt>
+                <GlassCard className="p-6">
+                  <div className="text-sm text-slate-200/70">Overall Health Score</div>
+                  <div className="mt-2 text-6xl font-extrabold text-slate-100 tabular-nums">{results.overallScore}/100</div>
+                  <div className="mt-2 text-slate-200/70">Weighted across 10 pillars</div>
+                </GlassCard>
+              </Tilt>
+            </div>
+
+            <div className="cr-reveal">
+              <Tilt>
+                <GlassCard className="p-6">
+                  <div className="text-sm text-slate-200/70">Cloud Migration Decision</div>
+                  <div className="mt-2 text-4xl font-extrabold text-slate-100">{results.decision}</div>
+                  <div className="mt-2 text-slate-200/70">
+                    {results.decision === 'GO' && 'Your ERP is ready for cloud migration.'}
+                    {results.decision === 'NO-GO' && 'Critical gaps must be addressed first.'}
+                    {results.decision === 'GO with conditions' && 'Proceed with caution and address key risks.'}
+                  </div>
+                </GlassCard>
+              </Tilt>
+            </div>
+          </div>
+
+          {/* Gates */}
+          <div className="max-w-6xl mx-auto mb-8 cr-reveal">
+            <Tilt>
+              <GlassCard className="p-6">
+                <div className="text-xl font-extrabold text-slate-100">Cloud Gates Status</div>
+                <div className="text-sm text-slate-200/65 mt-1">5 critical gate assessments</div>
+
+                <div className="mt-5 space-y-3">
+                  {Object.entries(results.gateResults).map(([gate, data]) => (
+                    <div key={gate} className="rounded-2xl border border-white/10 bg-white/5 p-4">
+                      <div className="flex items-center justify-between gap-4">
+                        <div>
+                          <div className="font-semibold text-slate-100">{gate}: {data.name}</div>
+                          <div className="text-sm text-slate-200/60">Avg: {data.avgScore} • {data.questions} questions</div>
+                        </div>
+                        <div
+                          className={`px-4 py-2 rounded-xl text-sm font-extrabold border ${
+                            data.status === 'PASS'
+                              ? 'border-emerald-300/25 bg-emerald-300/10 text-emerald-200'
+                              : data.status === 'FAIL'
+                              ? 'border-rose-300/25 bg-rose-300/10 text-rose-200'
+                              : 'border-amber-300/25 bg-amber-300/10 text-amber-200'
+                          }`}
+                        >
+                          {data.status}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </GlassCard>
+            </Tilt>
+          </div>
+
+          {/* Actions */}
+          <div className="flex flex-wrap justify-center gap-3 cr-reveal">
+            <Button className="bg-white text-slate-900 hover:bg-white/90" onClick={() => window.print()}>
+              Download Executive 1-Pager PDF
+            </Button>
+            <Button variant="outline" className="border-white/20 text-slate-100 hover:bg-white/10">
+              Export to CSV
+            </Button>
+          </div>
+
+          <div className="text-center text-xs text-slate-200/55 mt-6">
+            Sent to <span className="text-slate-100">{leadData.email}</span> • Assessment ID: {assessmentId}
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen flex items-center justify-center text-slate-200/70">
+      Loading...
+    </div>
+  );
+}
